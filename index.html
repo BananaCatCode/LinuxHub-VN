@@ -7,11 +7,31 @@
   <meta name="description" content="LinuxHub VN - nền tảng khám phá, học tập, cấu hình, tùy biến và cứu hộ Linux dành cho cộng đồng Việt Nam.">
   <meta name="color-scheme" content="dark light">
   <title>LinuxHub VN 4.1 — All-in-One Linux Platform</title>
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="assets/css/app.css">
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/app.js"></script>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <style>
+:root{color-scheme:dark;--bg:#0b1220;--bg-soft:#0f1728;--panel:#111c2e;--panel-2:#16243a;--panel-3:#1b2b43;--line:#26364d;--line-soft:rgba(148,163,184,.13);--text:#edf4f8;--muted:#9aabc0;--subtle:#71839a;--green:#34d399;--green-2:#10b981;--green-soft:rgba(16,185,129,.12);--blue:#60a5fa;--blue-soft:rgba(96,165,250,.12);--violet:#a78bfa;--violet-soft:rgba(167,139,250,.12);--amber:#fbbf24;--amber-soft:rgba(251,191,36,.12);--rose:#fb7185;--shadow:0 20px 60px rgba(0,0,0,.22);--radius:18px;--radius-sm:12px;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+html[data-theme="light"]{color-scheme:light;--bg:#f4f7fb;--bg-soft:#edf2f8;--panel:#fff;--panel-2:#f8fafc;--panel-3:#eef3f8;--line:#d9e2ec;--line-soft:rgba(51,65,85,.11);--text:#142033;--muted:#53647a;--subtle:#718096;--green:#059669;--green-2:#059669;--green-soft:rgba(5,150,105,.09);--blue:#2563eb;--blue-soft:rgba(37,99,235,.08);--violet:#7c3aed;--violet-soft:rgba(124,58,237,.08);--amber:#b45309;--amber-soft:rgba(180,83,9,.09);--rose:#e11d48;--shadow:0 20px 60px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.6;letter-spacing:-.012em;overflow-x:hidden}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:3px}::selection{background:rgba(16,185,129,.28)}.hidden{display:none!important}.skip-link{position:fixed;left:14px;top:-80px;z-index:1000;background:var(--green);color:#052016;padding:10px 14px;border-radius:10px;font-weight:700}.skip-link:focus{top:12px}
+.topbar{height:72px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line-soft)}.brand{display:inline-flex;align-items:center;gap:10px;min-width:0}.brand-mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 34%,transparent);color:var(--green);font:700 17px var(--mono);letter-spacing:-2px}.brand-text{display:flex;flex-direction:column;line-height:1.18}.brand-text strong{font-size:17px;letter-spacing:-.045em}.brand-text strong span{color:var(--green)}.brand-text small{font:600 8px var(--mono);letter-spacing:.13em;color:var(--subtle);margin-top:4px}.version-pill{font:700 10px var(--mono);color:var(--green);background:var(--green-soft);padding:4px 7px;border-radius:7px;margin-left:3px}.topbar-actions{display:flex;align-items:center;gap:12px}.search-trigger{width:min(390px,35vw);display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 12px;text-align:left;color:var(--muted)}.search-trigger>span:first-child{font-size:22px;line-height:1;color:var(--subtle)}.search-trigger-label{flex:1;font-size:12px}.search-trigger kbd,.search-modal kbd{font:10px var(--mono);padding:3px 6px;border:1px solid var(--line);border-radius:5px;color:var(--subtle);background:var(--panel-2)}.icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;font-size:18px}.icon-btn:hover,.search-trigger:hover{border-color:color-mix(in srgb,var(--green) 55%,var(--line));color:var(--green)}.topbar-github{font-size:12px;font-weight:650;color:var(--muted);padding:9px 4px}.topbar-github:hover{color:var(--green)}.mobile-menu-btn{display:none}
+.app-layout{display:flex;min-height:calc(100vh - 72px)}.sidebar{width:250px;flex:0 0 250px;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto;display:flex;flex-direction:column;padding:26px 15px 18px 18px;border-right:1px solid var(--line-soft);background:var(--bg)}.sidebar-label{font:700 9px var(--mono);letter-spacing:.15em;color:var(--subtle);padding:12px 11px 8px}.side-link{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;font-size:12px;color:var(--muted);margin:2px 0;transition:.18s}.side-link>span:first-child{width:18px;font-size:16px;text-align:center;color:var(--subtle)}.side-link:hover{background:var(--panel);color:var(--text)}.side-link.active{background:var(--green-soft);color:var(--green);font-weight:700}.side-link.active>span:first-child{color:var(--green)}.side-count,.count-badge{margin-left:auto;font:700 10px var(--mono);color:var(--green);background:var(--green-soft);border-radius:20px;padding:2px 7px}.sidebar-spacer{flex:1;min-height:22px}.sidebar-card{background:linear-gradient(145deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 1px 12px}.sidebar-card-icon{font-size:24px;margin-bottom:5px}.sidebar-card strong{font-size:12px}.sidebar-card p{font-size:10px;color:var(--muted);line-height:1.5;margin:5px 0 9px}.status-dot{font:9px var(--mono);color:var(--green)}.sidebar-foot{font-size:9px;color:var(--subtle);padding:5px 3px}.sidebar-backdrop{display:none}
+.main-content{flex:1;min-width:0}.content-wrap{max-width:1510px;padding:36px clamp(22px,4vw,62px) 40px;margin:0 auto}.section-anchor{scroll-margin-top:94px}.hero-section{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);align-items:center;gap:44px;padding:30px 0 28px}.eyebrow{font:700 9px var(--mono);letter-spacing:.16em;color:var(--green);text-transform:uppercase;display:flex;align-items:center;gap:8px}.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px var(--green-soft)}.hero-copy h1{font-size:clamp(36px,4vw,57px);line-height:1.09;letter-spacing:-.065em;margin:18px 0 15px;font-weight:800}.hero-copy h1 span{background:linear-gradient(90deg,var(--green),#75d9cf 60%,var(--blue));background-clip:text;-webkit-background-clip:text;color:transparent}.hero-lead{max-width:680px;color:var(--muted);font-size:14px;line-height:1.85;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:10px;padding:11px 15px;font-weight:700;font-size:12px;transition:transform .16s,border-color .16s,background .16s;cursor:pointer}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--green);color:#042318;box-shadow:0 8px 24px rgba(16,185,129,.16)}.btn-primary:hover{background:#6ee7b7}.btn-secondary{background:var(--panel-2);border-color:var(--line);color:var(--text)}.btn-secondary:hover,.btn-quiet:hover{border-color:var(--green);color:var(--green)}.btn-quiet{background:transparent;border-color:var(--line);color:var(--muted)}.btn-sm{padding:7px 10px;font-size:10px;border-radius:8px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.hero-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;color:var(--subtle);font-size:10px}.hero-meta span:first-child{color:var(--green)}
+.hero-terminal{background:#0d1725;border:1px solid #25384e;border-radius:17px;box-shadow:var(--shadow);overflow:hidden;max-width:600px;width:100%;justify-self:end}.terminal-head{height:43px;display:flex;align-items:center;gap:12px;padding:0 15px;background:#142238;border-bottom:1px solid #25384e;font:10px var(--mono);color:#95a8bd}.window-dots{display:flex;gap:5px}.window-dots i{width:8px;height:8px;border-radius:50%;background:#f87171}.window-dots i:nth-child(2){background:#fbbf24}.window-dots i:nth-child(3){background:#34d399}.terminal-head>span:nth-child(2){margin:auto}.terminal-live{color:#34d399;font-size:9px}.terminal-body{padding:21px 20px 23px;color:#c9d7e5;font:11px/1.8 var(--mono)}.term-user{color:#34d399;font-weight:700}.term-path{color:#60a5fa}.terminal-info{display:flex;align-items:center;gap:19px;margin:15px 0;padding:14px;border:1px solid #24364d;border-radius:11px;background:#101e30}.linux-ascii{font:9px/1.3 var(--mono);color:#34d399;margin:0;white-space:pre}.term-facts{flex:1;min-width:0}.term-facts p{margin:3px 0;color:#a9bbce}.term-facts b{display:inline-block;width:70px;color:#34d399}.term-prompt{margin-top:8px}.cursor{color:#34d399;animation:blink 1s step-end infinite}.terminal-success{color:#5ee0ad;margin-top:12px}.terminal-success:first-letter{color:#34d399}@keyframes blink{50%{opacity:0}}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 42px}.metric-card{display:flex;align-items:center;gap:13px;padding:15px 17px;background:var(--panel);border:1px solid var(--line-soft);border-radius:13px}.metric-icon,.launch-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;font-size:18px;flex:0 0 auto}.green{color:var(--green);background:var(--green-soft)}.blue{color:var(--blue);background:var(--blue-soft)}.violet{color:var(--violet);background:var(--violet-soft)}.amber{color:var(--amber);background:var(--amber-soft)}.metric-card strong{display:block;font:750 20px var(--mono);letter-spacing:-.06em}.metric-card small{display:block;font-size:10px;color:var(--muted);margin-top:2px}.section-block{padding:34px 0 40px;border-top:1px solid var(--line-soft)}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-heading h2{font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.05em;margin:8px 0 6px}.section-heading p,.subsection-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.section-index{width:41px;height:41px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;color:var(--subtle);font:700 13px var(--mono)}.compact-block{padding-top:30px}.launch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.launch-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:145px;padding:17px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;transition:.18s}.launch-card:hover{border-color:color-mix(in srgb,var(--green) 50%,var(--line));transform:translateY(-2px)}.launch-card strong{font-size:13px}.launch-card small{color:var(--muted);font-size:10px;line-height:1.6;max-width:210px}.launch-arrow{position:absolute;right:15px;top:15px;color:var(--subtle);font-size:15px}.workspace-actions{display:flex;gap:7px}.workspace-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:19px;min-width:0}.panel-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-title strong{display:block;font-size:13px}.panel-title small{display:block;color:var(--muted);font-size:10px;margin-top:3px;line-height:1.5}.empty-state{color:var(--subtle);font-size:11px;padding:16px;border:1px dashed var(--line);border-radius:11px;line-height:1.7}.saved-item,.recent-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:11px}.saved-item:last-child,.recent-item:last-child{border-bottom:0}.saved-item a,.recent-item a{font-weight:650}.saved-item button{border:0;background:transparent;color:var(--subtle)}.saved-item button:hover{color:var(--rose)}
+.discover-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.pill{font:700 8px var(--mono);letter-spacing:.1em;padding:5px 7px;border:1px solid var(--line);border-radius:7px;color:var(--muted);white-space:nowrap}.pill-green{color:var(--green);background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 28%,transparent)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid label,.stack-form label,.field-label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:10px;font-weight:650}.form-grid input,.form-grid select,.stack-form select,.field-label input,.field-label textarea,.field-label select,.compact-input,.compact-select{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--text);font-size:11px;outline:none}.form-grid input::placeholder,.compact-input::placeholder,.field-label textarea::placeholder{color:var(--subtle)}.form-grid input:focus,.form-grid select:focus,.stack-form select:focus,.field-label input:focus,.field-label textarea:focus,.compact-input:focus,.compact-select:focus{border-color:var(--green)}.full-field{grid-column:1/-1}.fine-print{font-size:9px;color:var(--subtle);line-height:1.65;margin:11px 0 0}.stack-form{display:flex;flex-direction:column;gap:12px}.result-panel,.quiz-result{padding:13px;margin-top:13px;border:1px solid color-mix(in srgb,var(--green) 28%,var(--line));background:var(--green-soft);border-radius:11px;font-size:11px;color:var(--muted)}.result-panel strong,.quiz-result strong{display:block;color:var(--green);font-size:13px;margin-bottom:5px}.result-panel p,.quiz-result p{margin:4px 0}.subsection-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:27px 0 13px}.subsection-head h3{margin:0 0 4px;font-size:16px;letter-spacing:-.035em}.filter-row,.software-controls{display:flex;gap:8px;align-items:center}.compact-input{max-width:230px}.compact-select{width:auto;min-width:135px}.distro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.distro-card{position:relative;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:16px;min-width:0;transition:.18s}.distro-card:hover{border-color:color-mix(in srgb,var(--green) 42%,var(--line));transform:translateY(-2px)}.distro-card-top{display:flex;align-items:flex-start;gap:11px}.distro-logo{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--panel-3);color:var(--green);font:800 13px var(--mono);flex:0 0 auto}.distro-card h3{font-size:13px;margin:0 0 3px}.distro-card .edition{font-size:9px;color:var(--muted)}.distro-desc{color:var(--muted);font-size:10px;line-height:1.65;min-height:50px;margin:12px 0}.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.tag{font-size:8px;color:var(--subtle);background:var(--panel-2);border:1px solid var(--line-soft);border-radius:6px;padding:3px 6px}.distro-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line-soft);padding-top:10px}.distro-meta small{display:block;color:var(--subtle);font-size:8px}.distro-meta b{display:block;font-size:10px;margin-top:2px}.distro-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.distro-card-foot a{font-size:10px;font-weight:700;color:var(--green)}.distro-actions{display:flex;gap:5px}.mini-action{border:1px solid var(--line);background:var(--panel-2);border-radius:7px;color:var(--muted);padding:5px 7px;font-size:9px}.mini-action.selected{color:var(--green);border-color:var(--green);background:var(--green-soft)}.compare-panel{margin-top:16px}.compare-picker{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.compare-choice{display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);font-size:10px;color:var(--muted)}.compare-choice input{accent-color:var(--green)}.table-wrap{overflow:auto;border:1px solid var(--line-soft);border-radius:12px;background:var(--panel)}.data-table{width:100%;border-collapse:collapse;min-width:700px;font-size:10px}.data-table th{text-align:left;font:700 9px var(--mono);letter-spacing:.04em;color:var(--subtle);background:var(--panel-2);padding:11px 12px;white-space:nowrap}.data-table td{padding:11px 12px;border-top:1px solid var(--line-soft);color:var(--muted);vertical-align:top}.data-table td:first-child{color:var(--text);font-weight:700}.data-table tr:hover td{background:color-mix(in srgb,var(--green-soft) 45%,transparent)}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tool-card{padding:18px}.tool-mark{font:800 11px var(--mono);padding:7px 9px;border-radius:8px;background:var(--green-soft);color:var(--green)}.chmod-matrix{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:6px;align-items:center;margin:17px 0}.chmod-head{text-align:center;font:700 9px var(--mono);color:var(--subtle);padding:5px}.chmod-label{font-size:10px;color:var(--muted)}.check-cell{display:grid;place-items:center;position:relative}.check-cell input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.check-cell span{display:grid;place-items:center;width:100%;padding:8px 3px;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);color:var(--subtle);font:700 10px var(--mono)}.check-cell input:checked+span{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 55%,var(--line))}.chmod-output{display:flex;align-items:center;justify-content:space-between;background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin-bottom:12px}.chmod-output small{display:block;font:700 8px var(--mono);color:var(--subtle);letter-spacing:.1em}.chmod-output strong{display:block;font:800 25px var(--mono);color:var(--green);line-height:1.2}.chmod-symbolic{font:12px var(--mono);color:var(--muted)}.inline-check,.addon-list label{display:flex;align-items:flex-start;gap:8px;color:var(--muted);font-size:10px;line-height:1.5}.inline-check input,.addon-list input{accent-color:var(--green);margin:2px 0 0}.code-copy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg-soft);border:1px solid var(--line);border-radius:9px;padding:8px 9px;margin-top:9px;min-width:0}.code-copy-row code{font:10px var(--mono);color:var(--green);overflow-wrap:anywhere;min-width:0}.field-label{margin:11px 0}.field-label textarea{resize:vertical;font:10px/1.6 var(--mono)}.sample-row{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.sample-chip{font-size:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);padding:5px 7px;border-radius:7px}.sample-chip:hover{color:var(--green);border-color:var(--green)}.risk-note{padding:9px 10px;border-radius:9px;background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);color:var(--amber);font-size:10px;line-height:1.6;margin:10px 0}.risk-note.high{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.35);color:var(--rose)}.token-output{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 9px}.token{font:10px var(--mono);border-radius:6px;padding:5px 7px;background:var(--panel-2);border:1px solid var(--line);color:var(--text)}.token.flag{color:var(--blue);border-color:rgba(96,165,250,.35)}.token.path{color:var(--violet);border-color:rgba(167,139,250,.35)}.token.command{color:var(--green);border-color:rgba(52,211,153,.35)}.token.danger{color:var(--rose);border-color:rgba(251,113,133,.4)}.explain-list{display:grid;gap:6px}.explain-row{display:grid;grid-template-columns:minmax(65px,.35fr) 1fr;gap:10px;padding:7px 8px;border-radius:7px;background:var(--panel-2);font-size:9px;color:var(--muted)}.explain-row code{font:10px var(--mono);color:var(--text);overflow-wrap:anywhere}.two-col{grid-template-columns:1fr 1fr}.playground-screen{height:165px;overflow:auto;background:#0b1320;border:1px solid #23364e;border-radius:10px;padding:11px;font:10px/1.6 var(--mono);color:#c9d7e5}.play-line{white-space:pre-wrap;overflow-wrap:anywhere}.play-line b{color:#34d399}.play-line.muted{color:#7f93aa}.playground-input{display:flex;align-items:center;gap:8px;background:var(--bg-soft);border:1px solid var(--line);border-radius:9px;padding:6px 8px;margin-top:8px}.playground-input label{font:9px var(--mono);color:var(--green);white-space:nowrap}.playground-input input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:10px var(--mono)}.playground-input button{border:0;border-radius:6px;background:var(--green);color:#042318;width:27px;height:27px;font-weight:800}.command-library{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.command-entry{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;padding:11px 12px;background:var(--panel);border:1px solid var(--line-soft);border-radius:10px;min-width:0}.command-entry code{display:block;font:10px var(--mono);color:var(--green);overflow-wrap:anywhere}.command-entry p{font-size:9px;line-height:1.5;color:var(--muted);margin:5px 0 0}.command-entry small{display:block;color:var(--subtle);font-size:8px;margin-top:5px}.command-entry button{flex:0 0 auto}
+.software-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}.software-controls{margin-bottom:12px}.software-controls .compact-input{flex:1;max-width:none}.app-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;max-height:480px;overflow:auto;padding-right:3px}.app-choice{display:flex;align-items:flex-start;gap:8px;padding:9px;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:9px;min-width:0}.app-choice input{accent-color:var(--green);margin:3px 0 0}.app-choice strong{display:block;font-size:10px}.app-choice small{display:block;color:var(--subtle);font-size:8px;line-height:1.5;margin-top:3px}.app-choice.selected{border-color:color-mix(in srgb,var(--green) 45%,var(--line));background:var(--green-soft)}.preset-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.addon-list{display:grid;gap:10px;padding:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px}.script-notice{padding:11px 12px;margin-top:12px;background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);border-radius:10px}.script-notice strong{font-size:10px;color:var(--amber)}.script-notice p{font-size:9px;color:var(--muted);line-height:1.65;margin:4px 0 0}.script-actions{display:flex;gap:8px;margin:12px 0}.script-preview{max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#091321;border:1px solid #23364e;border-radius:10px;padding:12px;color:#b9d2e7;font:9px/1.65 var(--mono);margin:0}.script-preview code{font:inherit}.script-preview code .comment{color:#6e839a}.software-panel,.script-panel{min-width:0}.table-wrap .data-table a{color:var(--green)}
+.academy-progress{display:grid;grid-template-columns:180px 1fr auto;align-items:center;gap:15px;margin-bottom:14px}.academy-progress strong{display:block;font-size:11px}.academy-progress small{font-size:9px;color:var(--muted)}.progress-track{height:8px;background:var(--panel-3);border-radius:20px;overflow:hidden}.progress-track span{height:100%;width:0;display:block;background:linear-gradient(90deg,var(--green-2),#5eead4);border-radius:20px;transition:width .25s}.learning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.learning-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:13px;padding:15px}.learning-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.learning-card-head span{font:700 8px var(--mono);color:var(--green);background:var(--green-soft);border-radius:6px;padding:4px 6px}.learning-card h3{font-size:12px;margin:10px 0 2px}.learning-card small{font-size:9px;color:var(--subtle)}.lesson-list{display:grid;gap:8px;margin-top:12px}.lesson-check{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:10px;line-height:1.5}.lesson-check input{accent-color:var(--green);margin:2px 0 0}.lesson-check.done span{text-decoration:line-through;color:var(--subtle)}.terminal-lesson{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px;background:linear-gradient(120deg,var(--panel),var(--green-soft))}.terminal-lesson h3{font-size:15px;margin:6px 0}.terminal-lesson p{margin:0;font-size:10px;color:var(--muted);max-width:730px;line-height:1.7}.rice-intro{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line-soft);border-radius:11px;margin-bottom:14px}.rice-intro strong{font-size:11px;color:var(--green);white-space:nowrap}.rice-intro span{font-size:10px;color:var(--muted)}.rice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rice-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}.rice-preview{height:118px;position:relative;overflow:hidden;background:var(--rice-gradient);padding:12px;display:flex;align-items:flex-end}.rice-preview::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.48))}.rice-window{position:relative;z-index:1;display:flex;gap:4px;padding:7px 9px;border:1px solid rgba(255,255,255,.22);background:rgba(9,19,33,.58);backdrop-filter:blur(8px);border-radius:8px;font:8px var(--mono);color:#fff}.rice-window i{width:6px;height:6px;border-radius:50%;background:#34d399}.rice-card-body{padding:13px}.rice-card-body h3{font-size:12px;margin:0 0 4px}.rice-card-body p{font-size:9px;color:var(--muted);line-height:1.6;margin:0 0 10px}.component-list{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}.component-list span{font:8px var(--mono);padding:4px 6px;background:var(--panel-2);color:var(--subtle);border:1px solid var(--line-soft);border-radius:5px}.rice-foot{display:flex;justify-content:space-between;align-items:center}.rice-foot small{font-size:8px;color:var(--subtle)}
+.rescue-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.rescue-toolbar .compact-input{max-width:340px}.rescue-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.rescue-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:13px;padding:15px}.rescue-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.rescue-card h3{font-size:12px;margin:0 0 4px}.rescue-card .rescue-tag{font-size:8px;color:var(--green);font-family:var(--mono)}.rescue-card p{font-size:9px;color:var(--muted);line-height:1.65}.rescue-card summary{cursor:pointer;color:var(--green);font-size:10px;font-weight:700;padding-top:8px}.rescue-steps{font-size:9px;color:var(--muted);padding-left:17px;line-height:1.7}.rescue-steps li{padding:3px 0}.rescue-code{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 8px;background:var(--bg-soft);border:1px solid var(--line);border-radius:7px;margin:6px 0}.rescue-code code{font:9px var(--mono);color:var(--green);overflow-wrap:anywhere}.rescue-note{font-size:9px!important;color:var(--amber)!important;background:var(--amber-soft);padding:8px 9px;border-radius:8px}.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.community-card{padding:17px}.community-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--green-soft);color:var(--green);font-size:17px}.community-card h3{font-size:12px;margin:12px 0 6px}.community-card p{font-size:9px;color:var(--muted);line-height:1.65;min-height:57px}.community-card>a{font-size:10px;font-weight:700;color:var(--green)}.changelog-item{border-top:1px solid var(--line-soft);padding:8px 0}.changelog-item b{display:block;font-size:9px}.changelog-item small{display:block;color:var(--muted);font-size:8px;line-height:1.5;margin-top:3px}.disclaimer-panel{margin-top:13px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2)}.disclaimer-panel strong{font-size:10px}.disclaimer-panel p{font-size:9px;color:var(--muted);line-height:1.65;margin:4px 0 0}.site-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid var(--line-soft);padding:24px 0 10px;margin-top:18px}.footer-brand .brand-mark{width:33px;height:33px}.footer-brand .brand-text strong{font-size:14px}.footer-brand .brand-text small{font-size:7px}.site-footer>div{display:flex;flex-direction:column;align-items:center;color:var(--muted);font-size:9px}.site-footer>div small{color:var(--subtle);margin-top:3px}.back-top{font-size:10px;color:var(--green);font-weight:700}
+.search-overlay{position:fixed;inset:0;z-index:100;background:rgba(2,8,18,.72);backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding:13vh 18px 30px}.search-modal{width:min(620px,100%);max-height:70vh;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column}.search-modal-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-soft)}.search-modal-head>span{font-size:22px;color:var(--green)}.search-modal-head input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:13px}.search-modal-label{font:700 8px var(--mono);letter-spacing:.13em;color:var(--subtle);padding:13px 15px 7px}.search-results{overflow:auto;padding:0 8px 8px}.search-result{width:100%;display:flex;align-items:center;gap:11px;padding:10px;border:0;border-radius:9px;background:transparent;text-align:left;color:var(--text)}.search-result:hover,.search-result.active{background:var(--panel-2)}.search-result-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:var(--green-soft);color:var(--green)}.search-result strong{display:block;font-size:10px}.search-result small{display:block;color:var(--muted);font-size:9px}.search-result kbd{margin-left:auto}.search-empty{padding:18px;text-align:center;color:var(--subtle);font-size:10px}.search-modal-foot{display:flex;justify-content:space-between;gap:8px;padding:9px 14px;border-top:1px solid var(--line-soft);color:var(--subtle);font-size:8px}.toast{position:fixed;right:22px;bottom:22px;z-index:120;max-width:min(390px,calc(100vw - 35px));padding:11px 15px;background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;box-shadow:var(--shadow);color:var(--text);font-size:11px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1180px){.content-wrap{padding-left:30px;padding-right:30px}.sidebar{width:220px;flex-basis:220px}.distro-grid{grid-template-columns:repeat(2,1fr)}.rice-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.topbar{padding:0 18px}.mobile-menu-btn{display:grid}.brand{margin-right:auto;margin-left:10px}.sidebar{position:fixed;z-index:70;left:0;top:72px;bottom:0;height:auto;transform:translateX(-105%);transition:transform .22s;width:260px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.sidebar-backdrop.show{display:block;position:fixed;z-index:65;inset:72px 0 0;background:rgba(0,0,0,.48)}.content-wrap{padding:25px 22px 35px}.hero-section{gap:25px}.hero-copy h1{font-size:43px}.discover-grid,.software-layout{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}.launch-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.topbar{height:62px;padding:0 12px}.app-layout{min-height:calc(100vh - 62px)}.sidebar{top:62px}.sidebar-backdrop.show{inset:62px 0 0}.brand-mark{width:34px;height:34px}.brand-text strong{font-size:15px}.brand-text small{font-size:7px}.version-pill{display:none}.topbar-actions{gap:7px}.search-trigger{width:38px;height:38px;justify-content:center;padding:0}.search-trigger-label,.search-trigger kbd,.topbar-github{display:none}.icon-btn{width:36px;height:36px}.content-wrap{padding:19px 14px 30px}.hero-section{grid-template-columns:1fr;padding:20px 0 18px;gap:23px}.hero-copy h1{font-size:38px}.hero-lead{font-size:12px}.hero-meta{gap:8px 13px;font-size:9px}.hero-terminal{max-width:none}.terminal-body{padding:15px;font-size:9px}.terminal-info{gap:10px;padding:10px}.linux-ascii{font-size:7px}.term-facts p{font-size:9px}.term-facts b{width:56px}.metric-grid{gap:8px;margin:15px 0 27px}.metric-card{padding:11px;gap:9px}.metric-icon{width:31px;height:31px;font-size:15px}.metric-card strong{font-size:17px}.metric-card small{font-size:8px}.section-block{padding:27px 0 30px}.section-heading{margin-bottom:17px}.section-heading h2{font-size:23px}.section-heading p{font-size:10px}.section-index{width:34px;height:34px}.launch-grid{gap:8px}.launch-card{min-height:135px;padding:13px}.launch-card strong{font-size:11px}.launch-card small{font-size:9px}.workspace-grid{grid-template-columns:1fr}.workspace-actions{flex-wrap:wrap}.discover-grid{gap:10px}.panel{padding:14px;border-radius:14px}.form-grid{grid-template-columns:1fr 1fr;gap:9px}.form-grid label{font-size:9px}.subsection-head{align-items:stretch;flex-direction:column}.filter-row{width:100%}.filter-row .compact-input{flex:1;max-width:none}.compact-select{flex:1}.distro-grid{grid-template-columns:1fr}.distro-desc{min-height:0}.tool-grid{grid-template-columns:1fr}.command-library{grid-template-columns:1fr}.software-layout{gap:10px}.app-grid{grid-template-columns:1fr 1fr;max-height:420px}.learning-grid{grid-template-columns:1fr}.academy-progress{grid-template-columns:1fr auto;gap:10px}.academy-progress .progress-track{grid-column:1/-1;grid-row:2}.terminal-lesson{align-items:flex-start;flex-direction:column}.rice-grid{grid-template-columns:1fr 1fr;gap:8px}.rice-preview{height:88px}.rice-card-body{padding:10px}.rice-card-body h3{font-size:10px}.rice-card-body p{font-size:8px}.component-list span{font-size:7px}.rescue-grid{grid-template-columns:1fr}.rescue-toolbar{align-items:stretch;flex-direction:column}.rescue-toolbar .compact-input{max-width:none}.community-grid{grid-template-columns:1fr}.community-card p{min-height:0}.site-footer{flex-wrap:wrap}.site-footer>div{order:3;width:100%;align-items:flex-start}.back-top{margin-left:auto}.search-overlay{padding:8vh 10px 15px}.search-modal{max-height:80vh}.search-modal-foot{font-size:7px}.chmod-matrix{gap:4px}.chmod-label{font-size:9px}.chmod-output strong{font-size:22px}.two-col{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.hero-copy h1{font-size:34px}.app-grid{grid-template-columns:1fr}.rice-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full-field{grid-column:1}.metric-card{padding:9px}.metric-card small{font-size:7px}.search-modal-foot{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.installation-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.install-step{position:relative;padding:18px}.step-number{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--green-soft);color:var(--green);font:800 10px var(--mono)}.install-step h3{font-size:13px;margin:11px 0 5px}.install-step p,.install-step li{font-size:9px;line-height:1.7;color:var(--muted)}.install-step p{margin:0}.install-step ul{padding-left:16px;margin:9px 0}.link-row{display:flex;gap:12px;flex-wrap:wrap}.link-row a{font-size:9px;color:var(--green);font-weight:700}@media(max-width:640px){.installation-grid{grid-template-columns:1fr}}
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -246,5 +266,519 @@
     <div class="search-modal"><div class="search-modal-head"><span>⌕</span><input id="global-search" type="search" placeholder="Tìm Distro, công cụ, lệnh, hướng dẫn..." autocomplete="off"><kbd>ESC</kbd></div><div class="search-modal-label" id="search-title">GỢI Ý TÌM KIẾM</div><div id="search-results" class="search-results"></div><div class="search-modal-foot"><span>↑ ↓ di chuyển</span><span>Enter mở kết quả</span><span>ESC đóng</span></div></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* LinuxHub VN v4.1 - curated client-side data */
+window.LinuxHubData = (() => {
+  const distros = [
+    {id:'mint',name:'Linux Mint',edition:'Cinnamon / XFCE',level:'beginner',family:'Ubuntu / Debian',pm:'APT',style:'Windows-like',description:'Thân thiện với người chuyển từ Windows, có bộ công cụ desktop quen thuộc và trải nghiệm ổn định.',use:['daily','oldpc'],ram:'4 GB trở lên (khuyến nghị 8 GB)',tags:['Dễ dùng','Desktop','Ổn định'],url:'https://linuxmint.com/',note:'Kiểm tra hỗ trợ Wi-Fi, đồ họa và codec bằng Live USB trước khi cài.'},
+    {id:'ubuntu',name:'Ubuntu',edition:'GNOME',level:'beginner',family:'Debian',pm:'APT / Snap',style:'Modern',description:'Hệ sinh thái tài liệu rộng, phù hợp học tập, lập trình và sử dụng hàng ngày.',use:['daily','dev'],ram:'4 GB trở lên (khuyến nghị 8 GB)',tags:['Phổ biến','Desktop','Tài liệu nhiều'],url:'https://ubuntu.com/download/desktop',note:'Một số phần mềm mặc định dùng Snap; có thể cân nhắc biến thể hoặc cách cài khác.'},
+    {id:'zorin',name:'Zorin OS',edition:'Core / Lite',level:'beginner',family:'Ubuntu',pm:'APT',style:'Windows-like',description:'Tập trung vào trải nghiệm chuyển từ Windows, giao diện được tinh chỉnh sẵn.',use:['daily'],ram:'4 GB trở lên',tags:['Dễ làm quen','Desktop'],url:'https://zorin.com/os/',note:'Kiểm tra yêu cầu phần cứng theo phiên bản và edition đang tải.'},
+    {id:'fedora',name:'Fedora Workstation',edition:'GNOME',level:'intermediate',family:'Fedora',pm:'DNF / Flatpak',style:'Modern',description:'Công nghệ Linux mới, quy trình phát hành rõ ràng và phù hợp cho máy trạm phát triển.',use:['daily','dev'],ram:'4 GB trở lên (khuyến nghị 8 GB)',tags:['Developer','Công nghệ mới'],url:'https://fedoraproject.org/workstation/',note:'Kiểm tra codec và driver bên thứ ba theo phần cứng của bạn.'},
+    {id:'kde-fedora',name:'Fedora KDE',edition:'KDE Plasma',level:'intermediate',family:'Fedora',pm:'DNF / Flatpak',style:'Windows-like',description:'KDE Plasma hiện đại, nhiều tùy chỉnh và phù hợp người thích cá nhân hóa desktop.',use:['daily','dev'],ram:'4 GB trở lên (khuyến nghị 8 GB)',tags:['KDE','Tùy biến'],url:'https://fedoraproject.org/spins/kde/',note:'Kiểm tra hỗ trợ driver đồ họa, đặc biệt với GPU NVIDIA.'},
+    {id:'debian',name:'Debian',edition:'GNOME / KDE / XFCE',level:'intermediate',family:'Debian',pm:'APT',style:'Flexible',description:'Ưu tiên tính ổn định và tính linh hoạt trong lựa chọn desktop, phù hợp máy chủ lẫn desktop.',use:['daily','dev','oldpc'],ram:'Tùy desktop; XFCE phù hợp máy khiêm tốn',tags:['Ổn định','Server','Linh hoạt'],url:'https://www.debian.org/',note:'Firmware và driver không tự do có thể cần cấu hình tùy phần cứng.'},
+    {id:'mx',name:'MX Linux',edition:'XFCE / KDE',level:'beginner',family:'Debian',pm:'APT',style:'Windows-like',description:'Tập trung vào desktop gọn nhẹ, có thêm công cụ quản trị riêng của dự án.',use:['daily','oldpc'],ram:'4 GB trở lên',tags:['Nhẹ','Máy cũ'],url:'https://mxlinux.org/',note:'Kiểm tra khả năng hỗ trợ phần cứng mới và phiên bản kernel cần dùng.'},
+    {id:'arch',name:'Arch Linux',edition:'Tự chọn DE / WM',level:'expert',family:'Arch',pm:'Pacman',style:'Flexible',description:'Rolling release, cài đặt và quản trị theo hướng tự lắp ghép, dành cho người muốn hiểu sâu hệ thống.',use:['dev'],ram:'Tùy cấu hình tự chọn',tags:['Rolling','DIY','Wiki'],url:'https://archlinux.org/',note:'Cần đọc hướng dẫn cài đặt chính thức và chủ động bảo trì hệ thống.'},
+    {id:'endeavour',name:'EndeavourOS',edition:'KDE / XFCE / GNOME...',level:'intermediate',family:'Arch',pm:'Pacman',style:'Flexible',description:'Mang trải nghiệm Arch gần gũi hơn với trình cài đặt và cộng đồng riêng.',use:['dev','daily'],ram:'Tùy desktop lựa chọn',tags:['Arch-based','Rolling'],url:'https://endeavouros.com/',note:'Vẫn cần thói quen cập nhật và xử lý thay đổi của rolling release.'},
+    {id:'opensuse',name:'openSUSE Tumbleweed',edition:'KDE / GNOME',level:'intermediate',family:'openSUSE',pm:'Zypper',style:'Flexible',description:'Rolling release có quy trình kiểm thử snapshot, công cụ quản trị YaST và lựa chọn desktop tốt.',use:['dev','daily'],ram:'4 GB trở lên (khuyến nghị 8 GB)',tags:['Rolling','YaST','Developer'],url:'https://get.opensuse.org/tumbleweed/',note:'Tìm hiểu snapshot và quy trình rollback trước khi sử dụng lâu dài.'},
+    {id:'kali',name:'Kali Linux',edition:'XFCE / GNOME / KDE',level:'expert',family:'Debian',pm:'APT',style:'Flexible',description:'Distro chuyên cho kiểm thử bảo mật và nghiên cứu an ninh mạng trong môi trường được phép.',use:['security'],ram:'Tùy desktop và công cụ',tags:['Security','Pentest'],url:'https://www.kali.org/get-kali/',note:'Không khuyến nghị làm desktop chính cho người mới; chỉ dùng trong phạm vi được phép.'},
+    {id:'pop',name:'Pop!_OS',edition:'COSMIC / GNOME tùy bản',level:'intermediate',family:'Ubuntu',pm:'APT',style:'Modern',description:'Desktop hướng tới năng suất và máy trạm, có lựa chọn cài đặt phù hợp cấu hình đồ họa.',use:['daily','dev','gaming'],ram:'4 GB trở lên (khuyến nghị 8 GB)',tags:['Desktop','Developer'],url:'https://pop.system76.com/',note:'Kiểm tra trạng thái phát hành và hướng dẫn GPU theo phiên bản hiện tại.'}
+  ];
+
+  const desktops = [
+    {name:'GNOME',kind:'Desktop Environment',ram:'Trung bình–cao',wayland:'Tốt',nvidia:'Tùy driver / phiên bản',feel:'Hiện đại, quy trình làm việc nhất quán',best:'Ubuntu, Fedora, Debian'},
+    {name:'KDE Plasma',kind:'Desktop Environment',ram:'Thấp–trung bình',wayland:'Tốt, đang phát triển nhanh',nvidia:'Tốt khi driver phù hợp',feel:'Tùy biến sâu, gần Windows nếu muốn',best:'KDE neon, Fedora KDE, openSUSE'},
+    {name:'Cinnamon',kind:'Desktop Environment',ram:'Trung bình',wayland:'Chủ yếu X11 tùy phiên bản',nvidia:'Tương đối quen thuộc trên X11',feel:'Thanh taskbar và menu quen thuộc',best:'Linux Mint'},
+    {name:'XFCE',kind:'Desktop Environment',ram:'Thấp',wayland:'Hạn chế / phụ thuộc thành phần',nvidia:'Thường ổn với X11 và driver phù hợp',feel:'Nhẹ, truyền thống, dễ điều chỉnh',best:'Xubuntu, MX Linux, Debian'},
+    {name:'Hyprland',kind:'Wayland Compositor',ram:'Thấp–trung bình',wayland:'Wayland native',nvidia:'Phụ thuộc mạnh vào driver và cấu hình',feel:'Tiling, hiệu ứng, tùy biến bằng config',best:'Arch, Fedora, openSUSE'},
+    {name:'Sway',kind:'Wayland Compositor',ram:'Thấp',wayland:'Wayland native',nvidia:'Hạn chế hơn với NVIDIA proprietary',feel:'Tiling tối giản, workflow bàn phím',best:'Debian, Fedora, Arch'},
+    {name:'i3wm',kind:'Window Manager',ram:'Rất thấp',wayland:'Không, X11',nvidia:'Phụ thuộc X11 driver',feel:'Tiling cổ điển, cấu hình bằng text',best:'Arch, Debian, Ubuntu'},
+    {name:'LXQt',kind:'Desktop Environment',ram:'Rất thấp–thấp',wayland:'Tùy compositor / thành phần',nvidia:'Phụ thuộc session',feel:'Nhẹ, truyền thống',best:'Lubuntu, Debian'}
+  ];
+
+  const apps = [
+    {id:'firefox',name:'Firefox',category:'Internet',desc:'Trình duyệt mã nguồn mở',pkg:{apt:'firefox',pacman:'firefox',dnf:'firefox'},alt:'Edge / Chrome'},
+    {id:'chromium',name:'Chromium',category:'Internet',desc:'Trình duyệt nền tảng Chromium',pkg:{apt:'chromium',pacman:'chromium',dnf:'chromium'},alt:'Chrome'},
+    {id:'telegram',name:'Telegram Desktop',category:'Internet',desc:'Ứng dụng nhắn tin desktop',pkg:{apt:'telegram-desktop',pacman:'telegram-desktop',dnf:'telegram-desktop'},alt:'Telegram'},
+    {id:'git',name:'Git',category:'Developer',desc:'Quản lý phiên bản mã nguồn',pkg:{apt:'git',pacman:'git',dnf:'git'},alt:'Git for Windows'},
+    {id:'curl',name:'curl & wget',category:'Developer',desc:'Công cụ tải và kiểm thử HTTP',pkg:{apt:'curl wget',pacman:'curl wget',dnf:'curl wget'},alt:'PowerShell / curl'},
+    {id:'python',name:'Python',category:'Developer',desc:'Python runtime và pip',pkg:{apt:'python3 python3-pip python3-venv',pacman:'python python-pip',dnf:'python3 python3-pip'},alt:'Python'},
+    {id:'node',name:'Node.js & npm',category:'Developer',desc:'JavaScript runtime',pkg:{apt:'nodejs npm',pacman:'nodejs npm',dnf:'nodejs npm'},alt:'Node.js'},
+    {id:'neovim',name:'Neovim',category:'Developer',desc:'Trình soạn thảo terminal',pkg:{apt:'neovim',pacman:'neovim',dnf:'neovim'},alt:'Notepad++ / Vim'},
+    {id:'vscode',name:'Visual Studio Code',category:'Developer',desc:'Trình soạn thảo mã nguồn',pkg:{apt:'',pacman:'',dnf:''},alt:'VS Code'},
+    {id:'vlc',name:'VLC',category:'Media',desc:'Trình phát đa phương tiện',pkg:{apt:'vlc',pacman:'vlc',dnf:'vlc'},alt:'Media Player'},
+    {id:'obs',name:'OBS Studio',category:'Media',desc:'Quay màn hình và livestream',pkg:{apt:'obs-studio',pacman:'obs-studio',dnf:'obs-studio'},alt:'OBS Studio'},
+    {id:'gimp',name:'GIMP',category:'Graphics',desc:'Chỉnh sửa ảnh raster',pkg:{apt:'gimp',pacman:'gimp',dnf:'gimp'},alt:'Photoshop'},
+    {id:'krita',name:'Krita',category:'Graphics',desc:'Vẽ kỹ thuật số',pkg:{apt:'krita',pacman:'krita',dnf:'krita'},alt:'Photoshop / PaintTool SAI'},
+    {id:'inkscape',name:'Inkscape',category:'Graphics',desc:'Thiết kế vector SVG',pkg:{apt:'inkscape',pacman:'inkscape',dnf:'inkscape'},alt:'Illustrator'},
+    {id:'libreoffice',name:'LibreOffice',category:'Office',desc:'Bộ ứng dụng văn phòng',pkg:{apt:'libreoffice',pacman:'libreoffice-fresh',dnf:'libreoffice'},alt:'Microsoft Office'},
+    {id:'onlyoffice',name:'ONLYOFFICE Desktop Editors',category:'Office',desc:'Bộ công cụ văn phòng, cần cài qua nguồn riêng/Flatpak',pkg:{apt:'',pacman:'',dnf:''},alt:'Microsoft Office'},
+    {id:'flatpak',name:'Flatpak',category:'System',desc:'Hệ thống phân phối ứng dụng sandbox',pkg:{apt:'flatpak',pacman:'flatpak',dnf:'flatpak'},alt:'Microsoft Store'},
+    {id:'steam',name:'Steam',category:'Media',desc:'Nền tảng game PC; Arch cần bật multilib trước khi cài',pkg:{apt:'',pacman:'steam',dnf:''},alt:'Steam'},
+    {id:'tlp',name:'TLP',category:'System',desc:'Quản lý chính sách năng lượng laptop',pkg:{apt:'tlp',pacman:'tlp',dnf:'tlp'},alt:'Power management'},
+    {id:'fcitx5',name:'Fcitx5 (framework)',category:'System',desc:'Bộ khung nhập liệu; engine Bamboo cần cài riêng theo distro',pkg:{apt:'fcitx5 fcitx5-frontend-gtk3',pacman:'fcitx5-im fcitx5-configtool',dnf:'fcitx5 fcitx5-gtk'},alt:'UniKey'},
+    {id:'fonts',name:'Font tương thích tài liệu',category:'System',desc:'Bộ font thay thế cho tài liệu Office; Microsoft fonts có điều kiện riêng',pkg:{apt:'fonts-liberation fonts-crosextra-carlito',pacman:'ttf-liberation ttf-carlito',dnf:'liberation-fonts'},alt:'Core fonts'}
+  ];
+
+  const alternatives = [
+    ['IDM','XDM, Motrix, Persepolis','Có thể dùng trình duyệt tích hợp; kiểm tra nguồn tải chính thức.'],
+    ['WinRAR / 7-Zip','PeaZip, File Roller, Ark, 7-Zip','Hỗ trợ định dạng nén phổ biến; tính năng có thể khác nhau.'],
+    ['UniKey','Fcitx5 + Bamboo, IBus + Bamboo','Cần chọn đúng framework cho desktop và session.'],
+    ['Photoshop','GIMP, Krita, Photopea (web)','Không thay thế hoàn toàn workflow PSD/plugin chuyên biệt.'],
+    ['Illustrator','Inkscape, Boxy SVG','Inkscape phù hợp quy trình SVG.'],
+    ['Office 365','ONLYOFFICE, LibreOffice, Office Web','Kiểm tra định dạng phức tạp, macro và font trước khi bàn giao.'],
+    ['Rufus','Ventoy, balenaEtcher, GNOME Disks','Ventoy phù hợp USB đa ISO; Etcher ghi image đơn giản.'],
+    ['Notepad++','Kate, Geany, Mousepad, VS Code','Chọn theo nhu cầu sửa văn bản hay lập trình.'],
+    ['Premiere Pro','Kdenlive, Shotcut, DaVinci Resolve','DaVinci Resolve có giới hạn distro/driver và codec.'],
+    ['Outlook','Thunderbird, Evolution, webmail','Kiểm tra chính sách tài khoản cơ quan/trường học.'],
+    ['ShareX','Flameshot, Ksnip, OBS Studio','Chọn theo chụp ảnh, annotation hay quay màn hình.'],
+    ['PuTTY','OpenSSH, GNOME Connections, Remmina','OpenSSH là lựa chọn terminal phổ biến.'],
+    ['Total Commander','Double Commander, Krusader','Trình quản lý file hai bảng.'],
+    ['Paint','KolourPaint, Pinta, Krita','Khác nhau về công cụ vẽ và chỉnh sửa.'],
+    ['Microsoft To Do','Tasks.org, Todoist web, Super Productivity','Đồng bộ tùy dịch vụ và tài khoản.'],
+    ['Windows Terminal','GNOME Console, Konsole, Kitty, Alacritty','Chọn theo DE, GPU và nhu cầu tùy chỉnh.']
+  ];
+
+  const commands = [
+    {cmd:'pwd',cat:'File & thư mục',desc:'In đường dẫn thư mục hiện tại.',risk:'low'},
+    {cmd:'ls -lah',cat:'File & thư mục',desc:'Liệt kê file, gồm file ẩn, với định dạng dễ đọc.',risk:'low'},
+    {cmd:'cd /path/to/folder',cat:'File & thư mục',desc:'Chuyển sang thư mục chỉ định.',risk:'low'},
+    {cmd:'mkdir -p project/src',cat:'File & thư mục',desc:'Tạo cây thư mục; không báo lỗi nếu thư mục đã tồn tại.',risk:'low'},
+    {cmd:'cp -av source/ backup/',cat:'File & thư mục',desc:'Sao chép đệ quy và giữ thuộc tính cơ bản, hiển thị chi tiết.',risk:'medium'},
+    {cmd:'find . -type f -name "*.log"',cat:'Tìm kiếm',desc:'Tìm các file có đuôi .log từ thư mục hiện tại.',risk:'low'},
+    {cmd:'grep -Rni "error" ./logs',cat:'Tìm kiếm',desc:'Tìm từ error trong thư mục logs, không phân biệt hoa thường.',risk:'low'},
+    {cmd:'chmod 755 script.sh',cat:'Permissions',desc:'Đặt quyền rwx cho owner, r-x cho group và others.',risk:'medium'},
+    {cmd:'tar -xzvf archive.tar.gz',cat:'Archive',desc:'Giải nén tar được nén bằng gzip, hiển thị danh sách file.',risk:'low'},
+    {cmd:'df -h',cat:'System',desc:'Xem dung lượng filesystem theo đơn vị dễ đọc.',risk:'low'},
+    {cmd:'free -h',cat:'System',desc:'Xem RAM và swap đang sử dụng.',risk:'low'},
+    {cmd:'journalctl -p warning -b',cat:'Logs',desc:'Xem log mức warning trở lên của lần khởi động hiện tại.',risk:'low'},
+    {cmd:'systemctl status NetworkManager',cat:'Systemd',desc:'Xem trạng thái dịch vụ NetworkManager.',risk:'low'},
+    {cmd:'sudo apt update',cat:'Package Manager',desc:'Làm mới chỉ mục gói APT, không tự nâng cấp gói.',risk:'medium'},
+    {cmd:'sudo pacman -Syu',cat:'Package Manager',desc:'Đồng bộ cơ sở dữ liệu và nâng cấp hệ thống Arch.',risk:'medium'},
+    {cmd:'sudo dnf upgrade --refresh',cat:'Package Manager',desc:'Làm mới metadata rồi nâng cấp gói trên Fedora.',risk:'medium'},
+    {cmd:'sudo dd if=image.iso of=/dev/sdX bs=4M status=progress',cat:'Disk',desc:'Ghi image trực tiếp lên thiết bị đích. Sai of= có thể ghi đè dữ liệu.',risk:'high'},
+    {cmd:'sudo rm -rf /path/to/folder',cat:'File & thư mục',desc:'Xóa đệ quy và ép buộc, không có thùng rác. Kiểm tra đường dẫn trước khi dùng.',risk:'high'}
+  ];
+
+  const learning = [
+    {id:'l1',level:'Beginner',title:'Làm quen Linux & Desktop',time:'30–45 phút',items:['Phân biệt Distro, Kernel, DE và WM','Hiểu Home, Root và các thư mục hệ thống','Biết mở Terminal và xem trợ giúp']},
+    {id:'l2',level:'Beginner',title:'Terminal cơ bản',time:'45–60 phút',items:['pwd, ls, cd và đường dẫn tương đối','mkdir, touch, cp, mv và cat','Tìm kiếm với find và grep']},
+    {id:'l3',level:'Basic',title:'Quản lý gói và ứng dụng',time:'45 phút',items:['Phân biệt apt, pacman, dnf và Flatpak','Tìm, cài, cập nhật và gỡ ứng dụng','Hiểu repository và chữ ký gói']},
+    {id:'l4',level:'Intermediate',title:'Users, Groups & Permissions',time:'60 phút',items:['Đọc owner, group và permission bits','Tính quyền chmod dạng số','Dùng sudo và nguyên tắc least privilege']},
+    {id:'l5',level:'Intermediate',title:'Systemd & Logs',time:'60–90 phút',items:['Kiểm tra service với systemctl','Đọc journalctl theo boot và service','Phân biệt enable, start và restart']},
+    {id:'l6',level:'Intermediate',title:'Networking căn bản',time:'60 phút',items:['ip addr, ip route và resolvectl','Kiểm tra DNS, gateway và kết nối','Đọc trạng thái NetworkManager']},
+    {id:'l7',level:'Advanced',title:'Bash Scripting',time:'90 phút',items:['Biến, điều kiện và vòng lặp','Exit code, set -euo pipefail','Viết script có kiểm tra lỗi và xác nhận']},
+    {id:'l8',level:'Advanced',title:'Quản trị & bảo trì',time:'90 phút',items:['Quy trình cập nhật và backup','Kiểm tra dung lượng, SMART và log','Lập kế hoạch khôi phục hệ thống']}
+  ];
+
+  const rice = [
+    {id:'rice-macos',name:'macOS-inspired GNOME',style:'Clean / Desktop',de:'GNOME',components:['GTK theme: adw-gtk3','Icons: Papirus','Dock: Dash to Dock','Shell: GNOME Shell'],description:'Thanh trên tối giản, dock gọn và bảng màu sáng/tối nhất quán.',accent:'linear-gradient(135deg,#1d4ed8,#0f172a 58%,#06b6d4)'},
+    {id:'rice-kde',name:'Windows-like KDE',style:'Productivity',de:'KDE Plasma',components:['Global theme: Breeze','Icons: Papirus','Panel: floating panel','Terminal: Konsole'],description:'Taskbar, launcher và khay hệ thống quen thuộc, dễ dùng hàng ngày.',accent:'linear-gradient(135deg,#2563eb,#172554 60%,#38bdf8)'},
+    {id:'rice-hypr',name:'Cyberpunk Hyprland',style:'Tiling / Neon',de:'Hyprland',components:['Compositor: Hyprland','Bar: Waybar','Launcher: Rofi / Wofi','Terminal: Kitty','Prompt: Starship'],description:'Tiling workflow, màu nhấn neon và cấu hình bàn phím.',accent:'linear-gradient(135deg,#7c3aed,#111827 58%,#06b6d4)'},
+    {id:'rice-min',name:'Minimal XFCE',style:'Minimal / Lightweight',de:'XFCE',components:['Panel: XFCE Panel','Icons: Papirus','Terminal: Alacritty','Prompt: Starship'],description:'Ít hiệu ứng, ưu tiên phản hồi nhanh và dễ bảo trì.',accent:'linear-gradient(135deg,#047857,#0f172a 58%,#84cc16)'},
+    {id:'rice-amber',name:'Warm Terminal',style:'Terminal / Developer',de:'KDE / XFCE',components:['Theme: Gruvbox-inspired','Terminal: Kitty','Shell: Zsh','Prompt: Starship','Font: JetBrains Mono'],description:'Tông ấm, tập trung vào terminal và code editor.',accent:'linear-gradient(135deg,#b45309,#1c1917 58%,#f59e0b)'},
+    {id:'rice-nord',name:'Nord Workspace',style:'Minimal / Cool',de:'GNOME / KDE',components:['Palette: Nord-inspired','Icons: Tela','Terminal: WezTerm','Prompt: Starship'],description:'Màu xanh lạnh dịu mắt, tương phản vừa phải và bố cục sạch.',accent:'linear-gradient(135deg,#64748b,#0f172a 58%,#38bdf8)'}
+  ];
+
+  const rescue = [
+    {id:'grub',title:'GRUB biến mất sau Windows Update',tag:'Boot / Dual-Boot',risk:'Cần thận trọng',summary:'Windows có thể thay đổi thứ tự boot UEFI hoặc entry khởi động. Trước tiên kiểm tra firmware boot order và xem Linux còn trong EFI System Partition hay không.',steps:['Mở Boot Menu/UEFI và kiểm tra entry Linux/GRUB còn tồn tại hay không.','Khởi động bằng Live USB cùng kiến trúc và chế độ UEFI/Legacy với hệ đã cài.','Xác định đúng phân vùng Linux root và EFI bằng lsblk -f. Không đoán tên /dev/nvme... hoặc /dev/sdX.','Mount phân vùng root và EFI đúng mount point theo layout của máy.','Chroot theo tài liệu chính thức của Distro, kiểm tra cấu hình bootloader và cài lại theo đúng UEFI/BIOS.','Kiểm tra lại BootOrder và khởi động thử trước khi xóa bất kỳ phân vùng nào.'],commands:['lsblk -f','sudo efibootmgr -v'],note:'Không chạy grub-install với thiết bị hoặc phân vùng chưa xác định. Quy trình cụ thể khác nhau giữa Debian/Ubuntu, Arch, Fedora và máy UEFI/Legacy.'},
+    {id:'clock',title:'Lệch giờ khi Dual-Boot Windows & Linux',tag:'Clock / Dual-Boot',risk:'Thay đổi cấu hình',summary:'Windows thường xử lý RTC theo local time, trong khi Linux thường dùng UTC. Hai cách diễn giải khác nhau có thể làm giờ lệch sau khi đổi hệ điều hành.',steps:['Kiểm tra timezone hiện tại bằng timedatectl.','Ưu tiên cấu hình Windows dùng UTC nếu phù hợp môi trường quản trị.','Nếu chọn Linux dùng local RTC, hiểu rằng đây là thay đổi hành vi hệ thống và có thể ảnh hưởng một số cấu hình khác.','Khởi động lại cả hai hệ và kiểm tra giờ.'],commands:['timedatectl status','sudo timedatectl set-local-rtc 1 --adjust-system-clock'],note:'Lệnh set-local-rtc thay đổi cách Linux đọc RTC. Chỉ dùng khi bạn hiểu lựa chọn UTC/local time; không phải giải pháp bắt buộc cho mọi máy.'},
+    {id:'ime',title:'Không gõ được tiếng Việt trong GTK / Qt / Electron',tag:'Input Method',risk:'Cấu hình phiên đăng nhập',summary:'Bộ gõ, desktop session và toolkit có thể không dùng cùng input method. Wayland và X11 cũng có khác biệt.',steps:['Kiểm tra Fcitx5/IBus đang chạy và engine Bamboo đã được thêm.','Đăng xuất rồi đăng nhập lại sau khi thay đổi input method.','Kiểm tra biến môi trường theo toolkit và desktop session, tránh khai báo trùng nhiều nơi.','Với ứng dụng Electron, thử chạy từ terminal để xem log và đối chiếu hướng dẫn của desktop.'],commands:['echo "$XMODIFIERS"','echo "$GTK_IM_MODULE"','echo "$QT_IM_MODULE"','fcitx5-diagnose'],note:'Các biến GTK_IM_MODULE, QT_IM_MODULE, XMODIFIERS không phải lúc nào cũng cần ép thủ công trên Wayland. Ưu tiên cấu hình theo hướng dẫn của Fcitx5/desktop đang dùng.'},
+    {id:'disk',title:'Ổ đĩa đầy bất thường',tag:'Storage / Cleanup',risk:'Xóa cache / log',summary:'Tìm thư mục chiếm dung lượng trước khi xóa. Không xóa thủ công /var, /usr, /boot hoặc thư mục hệ thống khi chưa hiểu nội dung.',steps:['Xác định phân vùng đầy bằng df -h.','Tìm thư mục lớn bằng du -xhd1 tại mount point phù hợp.','Dọn cache qua package manager, không xóa file gói bằng tay.','Xem dung lượng journal trước rồi đặt giới hạn nếu cần.','Kiểm tra snapshot, container image và file tải về cá nhân.'],commands:['df -h','du -xhd1 ~ 2>/dev/null | sort -h','sudo apt clean','sudo pacman -Sc','journalctl --disk-usage','sudo journalctl --vacuum-time=14d'],note:'apt clean và pacman -Sc có tác động tới cache gói. journalctl vacuum xóa log cũ theo điều kiện. Đọc kết quả trước khi xác nhận.'},
+    {id:'wifi',title:'Wi-Fi không hoạt động sau cài Linux',tag:'Networking',risk:'Chẩn đoán',summary:'Thường liên quan firmware, driver, rfkill hoặc NetworkManager. Cần xác định chipset trước khi cài driver.',steps:['Kiểm tra Wi-Fi có bị tắt bằng phím cứng hoặc rfkill.','Xác định thiết bị PCI/USB và driver đang dùng.','Kiểm tra dịch vụ NetworkManager và log kernel.','Cài firmware từ repository chính thức phù hợp Distro, sau đó khởi động lại.'],commands:['rfkill list','nmcli device status','lspci -nnk','journalctl -b -u NetworkManager --no-pager'],note:'Không tải driver từ trang không rõ nguồn. Cần biết model chipset trước khi đề xuất gói cụ thể.'},
+    {id:'audio',title:'Mất âm thanh hoặc thiết bị đầu ra',tag:'Audio',risk:'Chẩn đoán',summary:'Kiểm tra PipeWire/PulseAudio, profile thiết bị và output mặc định trước khi cài lại hệ thống âm thanh.',steps:['Mở phần Sound Settings và kiểm tra output device.','Kiểm tra trạng thái PipeWire/WirePlumber hoặc PulseAudio tùy Distro.','Chọn đúng profile analog/HDMI/Bluetooth.','Đọc log user session nếu thiết bị không xuất hiện.'],commands:['pactl info','wpctl status','systemctl --user status pipewire wireplumber'],note:'Không chạy đồng thời nhiều audio server manager nếu không rõ cấu hình.'}
+  ];
+
+  return {distros,desktops,apps,alternatives,commands,learning,rice,rescue};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const D = window.LinuxHubData;
+  if (!D) return;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const STORAGE = {theme:'lh-theme', bookmarks:'lh-bookmarks', recent:'lh-recent', academy:'lh-academy'};
+  const safeParse = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; } };
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  let toastTimer;
+  function toast(message) { const box = $('#toast'); if (!box) return; box.textContent = message; box.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => box.classList.remove('show'), 2600); }
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else { const area = document.createElement('textarea'); area.value = text; area.style.position='fixed'; area.style.opacity='0'; document.body.append(area); area.select(); const ok = document.execCommand('copy'); area.remove(); if (!ok) throw new Error('copy failed'); }
+      toast('Đã sao chép vào clipboard.');
+    } catch { toast('Không thể sao chép tự động. Hãy chọn và copy thủ công.'); }
+  }
+  const bookmarkMap = new Map(Object.entries(safeParse(STORAGE.bookmarks, {})));
+  let recentItems = safeParse(STORAGE.recent, []);
+  let academyState = safeParse(STORAGE.academy, {});
+  const selectedApps = new Set();
+  const selectedCompare = new Set();
+
+  // Theme
+  const savedTheme = localStorage.getItem(STORAGE.theme);
+  if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+  function updateThemeButton() { const light = document.documentElement.dataset.theme === 'light'; $('#theme-toggle').textContent = light ? '☾' : '☼'; $('#theme-toggle').title = light ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'; }
+  updateThemeButton();
+  $('#theme-toggle').addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; localStorage.setItem(STORAGE.theme, next); updateThemeButton(); });
+
+  // Mobile navigation
+  const sidebar = $('#sidebar'), backdrop = $('#sidebar-backdrop'), menuBtn = $('#mobile-menu-btn');
+  function closeSidebar() { sidebar.classList.remove('open'); backdrop.classList.remove('show'); menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', () => { const open = sidebar.classList.toggle('open'); backdrop.classList.toggle('show', open); menuBtn.setAttribute('aria-expanded', String(open)); });
+  backdrop.addEventListener('click', closeSidebar);
+
+  // Workspace: bookmarks and recently visited sections
+  function persistBookmarks() { localStorage.setItem(STORAGE.bookmarks, JSON.stringify(Object.fromEntries(bookmarkMap))); renderWorkspace(); }
+  function persistRecent() { localStorage.setItem(STORAGE.recent, JSON.stringify(recentItems.slice(0,8))); renderWorkspace(); }
+  function addRecent(title, href) { recentItems = [{title,href,at:Date.now()}, ...recentItems.filter(x => x.href !== href)].slice(0,8); persistRecent(); }
+  function renderWorkspace() {
+    const bookmarkList = $('#bookmark-list'), recentList = $('#recent-list');
+    $('#saved-count').textContent = bookmarkMap.size;
+    $('#bookmark-total').textContent = bookmarkMap.size;
+    $('#recent-total').textContent = recentItems.length;
+    if (!bookmarkMap.size) bookmarkList.className = 'empty-state', bookmarkList.textContent = 'Chưa có mục nào được lưu. Nhấn dấu ☆ ở một thẻ nội dung để thêm vào đây.';
+    else { bookmarkList.className = ''; bookmarkList.innerHTML = [...bookmarkMap.values()].map(item => `<div class="saved-item"><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a><button type="button" data-remove-bookmark="${escapeHtml(item.id)}" aria-label="Bỏ lưu ${escapeHtml(item.title)}">×</button></div>`).join(''); }
+    if (!recentItems.length) recentList.className = 'empty-state', recentList.textContent = 'Bạn chưa mở khu vực nào.';
+    else { recentList.className = ''; recentList.innerHTML = recentItems.map(item => `<div class="recent-item"><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a><small>${new Date(item.at).toLocaleDateString('vi-VN')}</small></div>`).join(''); }
+    $$('[data-bookmark-id]').forEach(button => { const saved = bookmarkMap.has(button.dataset.bookmarkId); button.classList.toggle('selected', saved); button.textContent = saved ? '★ Đã lưu' : '☆ Lưu'; button.setAttribute('aria-pressed', String(saved)); });
+  }
+  document.body.addEventListener('click', event => {
+    const saveButton = event.target.closest('[data-bookmark-id]');
+    if (saveButton) {
+      const id = saveButton.dataset.bookmarkId;
+      if (bookmarkMap.has(id)) { bookmarkMap.delete(id); toast('Đã bỏ khỏi danh sách lưu.'); }
+      else { bookmarkMap.set(id, {id,title:saveButton.dataset.title || id,href:saveButton.dataset.href || '#overview'}); toast('Đã lưu vào không gian cá nhân.'); }
+      persistBookmarks(); return;
+    }
+    const removeButton = event.target.closest('[data-remove-bookmark]');
+    if (removeButton) { bookmarkMap.delete(removeButton.dataset.removeBookmark); persistBookmarks(); toast('Đã xóa mục đã lưu.'); }
+  });
+  document.body.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.getAttribute('href').length > 1) {
+      const target = $(link.getAttribute('href'));
+      if (target) { addRecent(target.querySelector('h2')?.textContent.trim() || link.textContent.trim() || 'LinuxHub', link.getAttribute('href')); closeSidebar(); }
+    }
+  });
+  $('#export-data').addEventListener('click', () => {
+    const payload = {exportedAt:new Date().toISOString(),theme:document.documentElement.dataset.theme,bookmarks:Object.fromEntries(bookmarkMap),recent:recentItems,academy:academyState};
+    const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='linuxhub-workspace.json'; a.click(); URL.revokeObjectURL(url); toast('Đã xuất dữ liệu không gian cá nhân.');
+  });
+  $('#clear-data').addEventListener('click', () => { if (!confirm('Xóa bookmark, lịch sử và tiến độ học đã lưu trên trình duyệt này?')) return; bookmarkMap.clear(); recentItems=[]; academyState={}; localStorage.removeItem(STORAGE.bookmarks); localStorage.removeItem(STORAGE.recent); localStorage.removeItem(STORAGE.academy); renderWorkspace(); renderAcademy(); toast('Đã xóa dữ liệu cục bộ.'); });
+
+  // Distro Explorer
+  const distroGrid = $('#distro-grid');
+  function renderDistros() {
+    const query = $('#distro-search').value.trim().toLowerCase(); const level = $('#distro-filter').value;
+    const rows = D.distros.filter(d => (level==='all' || d.level===level) && (!query || [d.name,d.edition,d.family,d.description,...d.tags].join(' ').toLowerCase().includes(query)));
+    distroGrid.innerHTML = rows.length ? rows.map(d => `<article class="distro-card" data-search="${escapeHtml((d.name+' '+d.description+' '+d.tags.join(' ')).toLowerCase())}"><div class="distro-card-top"><div class="distro-logo">${escapeHtml(d.name.slice(0,2).toUpperCase())}</div><div><h3>${escapeHtml(d.name)}</h3><div class="edition">${escapeHtml(d.edition)}</div></div></div><p class="distro-desc">${escapeHtml(d.description)}</p><div class="tag-row">${d.tags.map(tag=>`<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div><div class="distro-meta"><div><small>BASE</small><b>${escapeHtml(d.family)}</b></div><div><small>PACKAGE MANAGER</small><b>${escapeHtml(d.pm)}</b></div></div><div class="distro-card-foot"><a href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Website chính thức ↗</a><div class="distro-actions"><button class="mini-action ${selectedCompare.has(d.id)?'selected':''}" data-compare="${d.id}" type="button" aria-pressed="${selectedCompare.has(d.id)}">So sánh</button><button class="mini-action bookmark-btn" data-bookmark-id="distro-${d.id}" data-title="${escapeHtml(d.name)}" data-href="#discover" type="button" aria-pressed="false">☆ Lưu</button></div></div></article>`).join('') : '<div class="empty-state">Không tìm thấy Distro phù hợp với bộ lọc.</div>';
+    renderComparePicker(); renderWorkspace();
+  }
+  $('#distro-search').addEventListener('input', renderDistros); $('#distro-filter').addEventListener('change', renderDistros);
+  function renderComparePicker() {
+    $('#compare-picker').innerHTML = D.distros.map(d=>`<label class="compare-choice"><input type="checkbox" data-compare-check="${d.id}" ${selectedCompare.has(d.id)?'checked':''}>${escapeHtml(d.name)}</label>`).join('');
+    const picks = D.distros.filter(d=>selectedCompare.has(d.id));
+    if (picks.length < 2) { $('#compare-table').className='table-wrap empty-state'; $('#compare-table').textContent='Chọn ít nhất hai Distro ở danh sách bên trên để tạo bảng so sánh.'; return; }
+    $('#compare-table').className='table-wrap';
+    const fields = [['Distro',d=>d.name],['Desktop / Edition',d=>d.edition],['Nền tảng',d=>d.family],['Package Manager',d=>d.pm],['Mức phù hợp',d=>({beginner:'Người mới',intermediate:'Trung cấp',expert:'Nâng cao'}[d.level])],['RAM tham khảo',d=>d.ram],['Phong cách',d=>d.style],['Website',d=>`<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Trang chính thức ↗</a>`]];
+    $('#compare-table').innerHTML=`<table class="data-table"><thead><tr><th>Tiêu chí</th>${picks.map(d=>`<th>${escapeHtml(d.name)}</th>`).join('')}</tr></thead><tbody>${fields.map(([label,fn],i)=>`<tr><td>${label}</td>${picks.map(d=>`<td>${i===7?fn(d):escapeHtml(fn(d))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  document.body.addEventListener('click', e=>{const b=e.target.closest('[data-compare]');if(b){const id=b.dataset.compare;if(selectedCompare.has(id))selectedCompare.delete(id);else if(selectedCompare.size>=4){toast('Chỉ so sánh tối đa 4 Distro.');return;}else selectedCompare.add(id);renderDistros();}});
+  document.body.addEventListener('change', e=>{const c=e.target.closest('[data-compare-check]');if(c){const id=c.dataset.compareCheck;if(c.checked&&selectedCompare.size>=4){c.checked=false;toast('Chỉ so sánh tối đa 4 Distro.');return;}if(c.checked)selectedCompare.add(id);else selectedCompare.delete(id);renderDistros();}});
+  $('#clear-compare').addEventListener('click',()=>{selectedCompare.clear();renderDistros();});
+  renderDistros();
+
+  // Desktop / WM comparison
+  $('#desktop-table').innerHTML = D.desktops.map(d=>`<tr><td>${escapeHtml(d.name)}</td><td>${escapeHtml(d.kind)}</td><td>${escapeHtml(d.ram)}</td><td>${escapeHtml(d.wayland)}</td><td>${escapeHtml(d.nvidia)}</td><td>${escapeHtml(d.best)}<br><span style="color:var(--subtle)">${escapeHtml(d.feel)}</span></td></tr>`).join('');
+
+  // Hardware checker and guided quiz
+  function hardwareRecommendations(ram,use,gpu) {
+    let ids;
+    if (use==='security') ids=['kali','debian'];
+    else if (use==='oldpc' || ram<=4) ids=['mx','mint','debian'];
+    else if (use==='gaming') ids=['fedora','pop','kde-fedora'];
+    else if (use==='dev') ids=['fedora','ubuntu','endeavour'];
+    else if (ram<=8) ids=['mint','ubuntu','mx'];
+    else ids=['mint','fedora','kde-fedora'];
+    const selected = ids.map(id=>D.distros.find(d=>d.id===id)).filter(Boolean);
+    let warnings=[];
+    if (gpu==='nvidia') warnings.push('GPU NVIDIA: kiểm tra phiên bản driver proprietary, Secure Boot và hỗ trợ Wayland của Distro/desktop trước khi cài.');
+    if (gpu==='unknown') warnings.push('Bạn chưa xác định GPU. Hãy kiểm tra tên GPU từ Windows Device Manager hoặc lệnh lspci trên Live USB.');
+    warnings.push('Wi-Fi, Bluetooth, touchpad, âm thanh và sleep cần thử trực tiếp bằng Live USB.');
+    return {selected,warnings};
+  }
+  $('#hardware-form').addEventListener('submit', e=>{e.preventDefault();const ram=Number($('#hw-ram').value),use=$('#hw-use').value,gpu=$('#hw-gpu').value,cpu=$('#hw-cpu').value.trim()||'Chưa cung cấp';const result=hardwareRecommendations(ram,use,gpu);$('#hardware-result').classList.remove('hidden');$('#hardware-result').innerHTML=`<strong>Gợi ý ban đầu cho ${escapeHtml(cpu)} · ${ram} GB RAM</strong><p>${result.selected.map(d=>`<b>${escapeHtml(d.name)}</b> (${escapeHtml(d.edition)})`).join(' · ')}</p>${result.warnings.map(x=>`<p>• ${escapeHtml(x)}</p>`).join('')}`;});
+  $('#distro-quiz').addEventListener('submit',e=>{e.preventDefault();const level=$('#quiz-level').value,use=$('#quiz-use').value,style=$('#quiz-style').value;let id='mint';if(use==='security')id='kali';else if(use==='oldpc')id='mx';else if(level==='expert')id='arch';else if(use==='dev')id='fedora';else if(use==='gaming')id='pop';else if(style==='Modern')id='ubuntu';else if(style==='Flexible')id='debian';const d=D.distros.find(x=>x.id===id);$('#quiz-result').classList.remove('hidden');$('#quiz-result').innerHTML=`<strong>${escapeHtml(d.name)} · ${escapeHtml(d.edition)}</strong><p>${escapeHtml(d.description)}</p><p><b>Điều cần nhớ:</b> ${escapeHtml(d.note)}</p><a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Trang tải chính thức ↗</a>`;});
+
+  // Chmod calculator
+  function updateChmod() {
+    const digits=[0,1,2].map(index=>$$(`[data-perm="${index}"]:checked`).reduce((sum,el)=>sum+Number(el.value),0));
+    const octal=digits.join('');const symbolic=digits.map(n=>`${n&4?'r':'-'}${n&2?'w':'-'}${n&1?'x':'-'}`).join('');
+    const path=$('#chmod-path').value.trim()||'/path/to/file';
+    const safePath=path.replace(/[\r\n]/g,'').replace(/--/g,'-');
+    const command=`chmod ${$('#chmod-recursive').checked?'-R ':''}${octal} -- ${/^['"].*['"]$/.test(safePath)?safePath:`'${safePath.replace(/'/g,"'\\''")}'`}`;
+    $('#chmod-octal').textContent=octal;$('#chmod-symbolic').textContent=symbolic;$('#chmod-command').textContent=command;
+  }
+  $$('[data-perm],#chmod-path,#chmod-recursive').forEach(el=>el.addEventListener('change',updateChmod));$('#chmod-path').addEventListener('input',updateChmod);$('#copy-chmod').addEventListener('click',()=>copyText($('#chmod-command').textContent));updateChmod();
+
+  // Command explainer, local dictionary only
+  const flagInfo={x:'Extract: giải nén archive (tar).',z:'Giải nén/nén qua gzip.',v:'Verbose: hiển thị tên file đang xử lý.',f:'File: token tiếp theo là tên archive.',r:'Recursive: xử lý thư mục và nội dung con.',R:'Recursive: áp dụng thao tác đệ quy.',f_rm:'Force: bỏ qua một số xác nhận/lỗi; cần thận trọng.',a:'All: hiển thị hoặc xử lý toàn bộ theo ngữ cảnh.',l:'Long listing: dạng liệt kê chi tiết.',h:'Human-readable: dung lượng dễ đọc.',y:'Tự động trả lời yes trong một số package manager.',S:'Sync/install package theo ngữ cảnh pacman.',u:'Upgrade/update các gói đã cài theo ngữ cảnh.'};
+  function tokenDescription(tokens,i) {
+    const t=tokens[i],prev=tokens[i-1],cmd=tokens.find(x=>!['sudo','&&','|',';'].includes(x))||'';
+    if(t==='sudo')return 'Chạy lệnh kế tiếp với quyền quản trị. Chỉ dùng khi thật sự cần.';
+    if(t==='&&')return 'Toán tử shell: chỉ chạy phần sau nếu lệnh trước trả về thành công.';
+    if(t==='|')return 'Pipe: chuyển output của lệnh bên trái thành input cho lệnh bên phải.';
+    if(t==='>')return 'Chuyển hướng output sang file; có thể ghi đè nội dung file đích.';
+    if(t==='tar')return 'Công cụ tạo hoặc xử lý archive tar.';
+    if(t.startsWith('-')&&cmd==='tar')return `Các cờ tar: ${[...t.slice(1)].map(c=>flagInfo[c]||`-${c}: chưa có mô tả chi tiết`).join(' ')}`;
+    if(cmd==='dd'&&t.startsWith('if='))return 'Input file: nguồn dữ liệu mà dd đọc.';
+    if(cmd==='dd'&&t.startsWith('of='))return 'Output file/device: đích ghi dữ liệu. Nếu là /dev/*, chọn nhầm thiết bị có thể làm mất dữ liệu.';
+    if(cmd==='dd'&&t.startsWith('bs='))return 'Block size: kích thước mỗi khối đọc/ghi.';
+    if(cmd==='dd'&&t.startsWith('status='))return 'Điều khiển thông tin trạng thái; progress hiển thị tiến trình.';
+    if(cmd==='apt'&&t==='update')return 'Làm mới danh sách package từ repository, không tự cài bản nâng cấp.';
+    if(cmd==='apt'&&t==='upgrade')return 'Nâng cấp các package đã cài theo metadata hiện có.';
+    if(cmd==='pacman'&&t.startsWith('-'))return `Tùy chọn pacman: ${[...t.slice(1)].map(c=>flagInfo[c]||`-${c}`).join(', ')}.`;
+    if(cmd==='rm'&&t==='-rf')return 'Kết hợp recursive + force: xóa cây thư mục không hỏi lại. Rủi ro cao nếu đường dẫn sai.';
+    if(t==='rm')return 'Lệnh xóa file/thư mục. Kiểm tra thật kỹ đường dẫn và tùy chọn.';
+    if(t.startsWith('/dev/'))return 'Đường dẫn thiết bị block hoặc thiết bị hệ thống. Không dùng làm đích ghi nếu chưa xác minh chắc chắn.';
+    if(t.startsWith('/'))return 'Đường dẫn tuyệt đối trong filesystem.';
+    if(t.startsWith('-'))return `Tùy chọn/cờ ${t}; ý nghĩa phụ thuộc chương trình đứng trước.`;
+    if(i===0)return `Chương trình được gọi: ${t}.`;
+    if(prev==='-f'&&cmd==='tar')return 'Tên archive tar đầu vào hoặc đầu ra.';
+    if(cmd==='tar' && i>0 && tokens.slice(1,i).some(x=>x.startsWith('-')&&x.includes('f')))return 'Tên file archive được chỉ định bởi cờ -f trong nhóm tùy chọn trước đó.';
+    if(prev==='if='||t.startsWith('if='))return 'Tên file nguồn.';
+    if(t.includes('/')||t.includes('.'))return 'Có thể là file, thư mục hoặc đường dẫn được truyền làm đối số.';
+    return 'Đối số hoặc giá trị được truyền cho lệnh. Tra man page để xác nhận ngữ cảnh.';
+  }
+  function explainCommand() {
+    const raw=$('#command-input').value.trim(); if(!raw){toast('Hãy nhập lệnh cần phân tích.');return;}
+    const tokens=raw.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\S+/g)||[];
+    const command=tokens.find(t=>!['sudo'].includes(t))||'';
+    const high=/(^|\s)(dd\s|mkfs|wipefs|shred|rm\s+-rf|chmod\s+-R\s+777|fdisk\s|parted\s)/i.test(raw)||/of=\/dev\//i.test(raw);
+    const medium=/(^|\s)(sudo\s|apt\s+(install|remove|upgrade)|pacman\s+-S|dnf\s+(install|remove|upgrade)|systemctl\s+(enable|disable|restart))/i.test(raw);
+    const risk=$('#command-risk');risk.classList.remove('hidden','high');if(high){risk.classList.add('high');risk.textContent='RỦI RO CAO: lệnh có thể ghi trực tiếp lên thiết bị, định dạng, xóa hàng loạt hoặc thay đổi quyền diện rộng. Không chạy nếu chưa xác minh từng đối số và bản sao lưu.';}else if(medium){risk.textContent='LƯU Ý: lệnh có thể cần quyền quản trị hoặc thay đổi package/dịch vụ hệ thống. Đọc lại các đối số trước khi chạy.';}else{risk.textContent='Chưa phát hiện mẫu rủi ro cao trong từ điển cục bộ. Điều này không đảm bảo lệnh an toàn trong mọi ngữ cảnh.';}
+    $('#command-tokens').innerHTML=tokens.map((t,i)=>{let cls='';if(i===0||t==='sudo')cls='command';if(t.startsWith('-')||t==='&&'||t==='|')cls='flag';if(t.startsWith('/'))cls='path';if(/\/dev\//.test(t)||/^(dd|mkfs|wipefs|shred)$/.test(t))cls='danger';return `<span class="token ${cls}">${escapeHtml(t)}</span>`;}).join('');
+    $('#command-explanation').innerHTML=tokens.map((t,i)=>`<div class="explain-row"><code>${escapeHtml(t)}</code><span>${escapeHtml(tokenDescription(tokens,i))}</span></div>`).join('');
+  }
+  $('#explain-command').addEventListener('click',explainCommand);$$('[data-command]').forEach(b=>b.addEventListener('click',()=>{$('#command-input').value=b.dataset.command;explainCommand();}));explainCommand();
+
+  // Package manager converter
+  function updatePackageCommand() {
+    const pm=$('#pkg-manager').value,action=$('#pkg-action').value;const names=$('#pkg-names').value.trim().split(/\s+/).filter(Boolean).map(x=>x.replace(/[^a-zA-Z0-9@._+:-]/g,''));let cmd='';
+    if(action==='update')cmd={apt:'sudo apt update && sudo apt upgrade',pacman:'sudo pacman -Syu',dnf:'sudo dnf upgrade --refresh',zypper:'sudo zypper refresh && sudo zypper update'}[pm];
+    else if(!names.length)cmd='# Nhập tên package trước';
+    else if(action==='install')cmd={apt:'sudo apt install '+names.join(' '),pacman:'sudo pacman -S '+names.join(' '),dnf:'sudo dnf install '+names.join(' '),zypper:'sudo zypper install '+names.join(' ')}[pm];
+    else if(action==='remove')cmd={apt:'sudo apt remove '+names.join(' '),pacman:'sudo pacman -R '+names.join(' '),dnf:'sudo dnf remove '+names.join(' '),zypper:'sudo zypper remove '+names.join(' ')}[pm];
+    else cmd={apt:'apt search '+names.join(' '),pacman:'pacman -Ss '+names.join(' '),dnf:'dnf search '+names.join(' '),zypper:'zypper search '+names.join(' ')}[pm];
+    $('#pkg-output').textContent=cmd;
+  }
+  ['pkg-names','pkg-manager','pkg-action'].forEach(id=>$('#'+id).addEventListener('input',updatePackageCommand));updatePackageCommand();$('#copy-pkg').addEventListener('click',()=>copyText($('#pkg-output').textContent));
+
+  // Virtual terminal playground: in-memory filesystem only
+  const vDirs=new Set(['/','/home','/home/demo','/home/demo/project']);
+  const vFiles=new Map([['/home/demo/README.txt','Welcome to LinuxHub Virtual Shell!\nThis is a simulated file.'],['/home/demo/project/main.py','print("Hello LinuxHub")\n'],['/etc/hostname','linuxhub-sandbox\n']]);
+  let vCwd='/home/demo';
+  const normalizeVirtual = input => { let parts=(input.startsWith('/')?input:(vCwd+'/'+input)).split('/');const out=[];for(const p of parts){if(!p||p==='.')continue;if(p==='..')out.pop();else out.push(p);}return '/'+out.join('/'); };
+  function appendPlay(text, cls='') { const line=document.createElement('div');line.className='play-line '+cls;line.textContent=text;$('#playground-output').append(line);$('#playground-output').scrollTop=$('#playground-output').scrollHeight; }
+  function virtualLs(path) { const base=normalizeVirtual(path||'.').replace(/\/$/,'')||'/';const entries=new Set();for(const dir of vDirs){if(dir===base)continue;if(dir.startsWith(base==='/'?'/':base+'/')){const rest=dir.slice(base==='/'?1:base.length+1);if(rest&&!rest.includes('/'))entries.add(rest+'/');}}for(const file of vFiles.keys()){if(file.startsWith(base==='/'?'/':base+'/')){const rest=file.slice(base==='/'?1:base.length+1);if(rest&&!rest.includes('/'))entries.add(rest);}}return [...entries].sort().join('  ')||'(trống)'; }
+  function runVirtual(raw) {
+    const cmd=raw.trim();if(!cmd)return;appendPlay(`user@linuxhub:${vCwd.replace('/home/demo','~')}$ ${cmd}`,'muted');
+    if(/[;&|<>`]|\$\(/.test(cmd)){appendPlay('Từ chối: shell chaining, redirect và command substitution bị tắt trong sandbox.');return;}
+    const parts=cmd.match(/"[^"]*"|'[^']*'|\S+/g)||[];const name=parts[0];const arg=parts.slice(1).join(' ').replace(/^['"]|['"]$/g,'');
+    switch(name){
+      case 'help':appendPlay('Lệnh hỗ trợ: pwd, ls, cd, mkdir, touch, cat, echo, whoami, uname, date, clear, help.');break;
+      case 'pwd':appendPlay(vCwd);break;
+      case 'whoami':appendPlay('demo');break;
+      case 'uname':appendPlay(parts.includes('-a')?'Linux linuxhub-sandbox 6.x virtual x86_64 GNU/Linux':'Linux');break;
+      case 'date':appendPlay(new Date().toString());break;
+      case 'clear':$('#playground-output').innerHTML='';break;
+      case 'ls':appendPlay(virtualLs(arg));break;
+      case 'cd':{const target=normalizeVirtual(arg||'/home/demo');if(vDirs.has(target)){vCwd=target;}else appendPlay(`cd: không tìm thấy thư mục mô phỏng: ${arg}`);break;}
+      case 'mkdir':{if(!arg){appendPlay('mkdir: thiếu tên thư mục');break;}const target=normalizeVirtual(arg);vDirs.add(target);appendPlay(`Đã tạo thư mục ảo: ${target}`);break;}
+      case 'touch':{if(!arg){appendPlay('touch: thiếu tên file');break;}const target=normalizeVirtual(arg);vFiles.set(target,vFiles.get(target)||'');appendPlay(`Đã tạo file ảo: ${target}`);break;}
+      case 'cat':{const target=normalizeVirtual(arg);if(vFiles.has(target))appendPlay(vFiles.get(target)||'(file rỗng)');else appendPlay(`cat: không tìm thấy file mô phỏng: ${arg}`);break;}
+      case 'echo':appendPlay(parts.slice(1).join(' ').replace(/^['"]|['"]$/g,''));break;
+      case 'sudo':case 'rm':case 'rmdir':case 'dd':case 'mkfs':case 'fdisk':appendPlay('Lệnh này bị vô hiệu hóa trong Terminal Playground. Đây là môi trường mô phỏng chỉ dành cho học tập.');break;
+      default:appendPlay(`${name}: chưa được hỗ trợ trong Virtual Shell. Gõ help để xem danh sách.`);
+    }
+  }
+  $('#playground-form').addEventListener('submit',e=>{e.preventDefault();const input=$('#playground-command');runVirtual(input.value);input.value='';input.focus();});
+
+  // Command library
+  function renderCommands() { const q=$('#command-search').value.trim().toLowerCase();const rows=D.commands.filter(c=>!q||[c.cmd,c.cat,c.desc].join(' ').toLowerCase().includes(q));$('#command-library').innerHTML=rows.map(c=>`<article class="command-entry"><div><code>${escapeHtml(c.cmd)}</code><p>${escapeHtml(c.desc)}</p><small>${escapeHtml(c.cat)} · ${c.risk==='high'?'Rủi ro cao':c.risk==='medium'?'Cần chú ý':'Thông thường'}</small></div><button class="mini-action" data-copy-command="${D.commands.indexOf(c)}" type="button">Copy</button></article>`).join('')||'<div class="empty-state">Không tìm thấy lệnh phù hợp.</div>';}
+  $('#command-search').addEventListener('input',renderCommands);document.body.addEventListener('click',e=>{const b=e.target.closest('[data-copy-command]');if(b){const c=D.commands[Number(b.dataset.copyCommand)];if(c)copyText(c.cmd);}});renderCommands();
+
+  // Software catalog + post-install script generator
+  function renderApps() { const q=$('#app-search').value.trim().toLowerCase(),cat=$('#app-category').value;const rows=D.apps.filter(a=>(cat==='all'||a.category===cat)&&(!q||[a.name,a.desc,a.category,a.alt].join(' ').toLowerCase().includes(q)));$('#app-grid').innerHTML=rows.map(a=>`<label class="app-choice ${selectedApps.has(a.id)?'selected':''}"><input type="checkbox" data-app="${a.id}" ${selectedApps.has(a.id)?'checked':''}><span><strong>${escapeHtml(a.name)}</strong><small>${escapeHtml(a.desc)}</small></span></label>`).join('')||'<div class="empty-state">Không tìm thấy ứng dụng.</div>';$('#selected-app-count').textContent=selectedApps.size;}
+  $('#app-search').addEventListener('input',renderApps);$('#app-category').addEventListener('change',renderApps);
+  document.body.addEventListener('change',e=>{const c=e.target.closest('[data-app]');if(c){if(c.checked)selectedApps.add(c.dataset.app);else selectedApps.delete(c.dataset.app);if(c.dataset.app==='steam'&&c.checked&&$('#script-family').value==='pacman')$('#addon-multilib').checked=true;renderApps();}});
+  const presets={student:['firefox','telegram','libreoffice','vlc','git','python','fonts','fcitx5'],developer:['firefox','git','curl','python','node','neovim','flatpak'],minimal:['git','curl','firefox']};
+  $$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{selectedApps.clear();(presets[b.dataset.preset]||[]).forEach(id=>selectedApps.add(id));renderApps();toast('Đã áp dụng preset '+b.textContent+'.');}));$('#clear-apps').addEventListener('click',()=>{selectedApps.clear();renderApps();});
+  function shellQuoteArray(items) { return items.map(x=>`  ${JSON.stringify(x)}`).join('\n'); }
+  let currentScript='';
+  function generateScript() {
+    const pm = $('#script-family').value;
+    let packages = [];
+    const missing = [];
+    for (const id of selectedApps) {
+      const app = D.apps.find(a => a.id === id);
+      if (!app) continue;
+      const val = app.pkg[pm];
+      if (val) packages.push(...val.split(/\s+/).filter(Boolean));
+      else missing.push(app.name);
+    }
+    const addons = {
+      input: $('#addon-input').checked,
+      ibus: $('#addon-ibus').checked,
+      fonts: $('#addon-fonts').checked,
+      msfonts: $('#addon-msfonts').checked,
+      tlp: $('#addon-tlp').checked,
+      autocpufreq: $('#addon-autocpufreq').checked,
+      flatpak: $('#addon-flatpak').checked,
+      multilib: $('#addon-multilib').checked
+    };
+    if (addons.input) {
+      const val = ({apt:'fcitx5 fcitx5-frontend-gtk3',pacman:'fcitx5-im fcitx5-configtool',dnf:'fcitx5 fcitx5-gtk'})[pm];
+      packages.push(...val.split(' '));
+    }
+    if (addons.fonts) {
+      const val = ({apt:'fonts-liberation fonts-crosextra-carlito',pacman:'ttf-liberation ttf-carlito',dnf:'liberation-fonts'})[pm];
+      packages.push(...val.split(' '));
+    }
+    if (addons.ibus) {
+      const val = ({apt:'ibus ibus-gtk3',pacman:'ibus',dnf:'ibus ibus-gtk3'})[pm];
+      packages.push(...val.split(' '));
+    }
+    if (addons.msfonts) {
+      if (pm === 'apt') packages.push('ttf-mscorefonts-installer');
+      else missing.push('Microsoft Core Fonts (package này chỉ được chọn tự động ở APT; kiểm tra nguồn chính thức của Distro)');
+    }
+    if (addons.tlp) packages.push('tlp');
+    if (addons.flatpak) packages.push('flatpak');
+    packages = [...new Set(packages)];
+    if (addons.multilib && pm !== 'pacman') toast('Multilib chỉ áp dụng cho Arch / Pacman. Đã bỏ qua tùy chọn này.');
+
+    const lines = [`#!/usr/bin/env bash
+# LinuxHub VN - Post-install setup script
+# Generated locally in your browser. Review before running.
+set -Eeuo pipefail
+
+GREEN="\\033[0;32m"; YELLOW="\\033[1;33m"; RED="\\033[0;31m"; RESET="\\033[0m"
+ok(){ printf "[0;32m[OK][0m %s\\n" "$1"; }
+info(){ printf "[1;33m[INFO][0m %s\\n" "$1"; }
+fail(){ printf "[0;31m[ERROR][0m %s\\n" "$1" >&2; exit 1; }
+trap 'fail "Script dừng tại dòng $LINENO. Hãy đọc thông báo phía trên."' ERR
+progress(){ local pct="$1" label="$2" width=28 filled=$((pct*28/100)); printf "\r\${GREEN}["; for ((i=0;i<filled;i++)); do printf "#"; done; for ((i=filled;i<width;i++)); do printf "-"; done; printf "]\${RESET} %3d%% %s\n" "$pct" "$label"; }
+
+PM="${pm}"
+ENABLE_MULTILIB="${addons.multilib && pm === 'pacman' ? '1' : '0'}"
+
+info "LinuxHub VN setup · package manager: ${pm}"
+info "Script chỉ dùng repository đã cấu hình; không tự thêm nguồn bên thứ ba."
+printf "\\nCác gói dự kiến:\\n"`];
+    if (packages.length) packages.forEach(pkg => lines.push(`printf "  - %s\\n" ${JSON.stringify(pkg)}`));
+    else lines.push('printf "  (Không có package được chọn)\\n"');
+    if (addons.input) lines.push('info "Fcitx5 framework được chọn. Engine Bamboo cần cài theo hướng dẫn riêng của Distro."');
+    if (addons.ibus) lines.push('info "IBus framework được chọn. Engine Bamboo cần cài theo hướng dẫn riêng của Distro."');
+    if (addons.fonts) lines.push('info "Đang dùng Liberation/Carlito làm font thay thế; đây không phải Microsoft Core Fonts."');
+    if (addons.msfonts && pm === 'apt') lines.push('info "Microsoft Core Fonts cần repository Multiverse (Ubuntu) hoặc contrib/non-free (Debian) được bật sẵn; script không tự sửa repository."');
+    if (addons.tlp) lines.push('info "TLP sẽ được cài nhưng chưa tự enable service. Kiểm tra xung đột power-profiles-daemon trước."');
+    if (addons.autocpufreq) lines.push('info "auto-cpufreq không được cài tự động để tránh thêm repository/script bên thứ ba. Đọc hướng dẫn upstream trước khi cài."');
+    if (missing.length) {
+      lines.push('', 'info "Các ứng dụng sau không có package mapping trong repository mặc định, đã bỏ qua:"');
+      missing.forEach(name => lines.push(`printf "  - %s\\n" ${JSON.stringify(name)}`));
+    }
+    lines.push('', 'read -r -p "Tiếp tục cài đặt? [y/N] " answer', '[[ "${answer,,}" == "y" || "${answer,,}" == "yes" ]] || { info "Đã hủy theo lựa chọn của người dùng."; exit 0; }', '', 'command -v sudo >/dev/null 2>&1 || fail "Không tìm thấy sudo."', 'sudo -v', '');
+    if (pm === 'apt') lines.push('command -v apt-get >/dev/null 2>&1 || fail "Không tìm thấy apt-get. Hãy chọn đúng họ Distro."', 'sudo apt-get update', 'progress 35 \"Đã làm mới package index\"');
+    if (pm === 'pacman') lines.push('command -v pacman >/dev/null 2>&1 || fail "Không tìm thấy pacman. Hãy chọn đúng họ Distro."', 'progress 35 "Đã xác nhận package manager"');
+    if (pm === 'dnf') lines.push('command -v dnf >/dev/null 2>&1 || fail "Không tìm thấy dnf. Hãy chọn đúng họ Distro."', 'progress 35 "Đã xác nhận package manager"');
+    if (addons.multilib && pm === 'pacman') {
+      lines.push('', 'if ! grep -q "^\\[multilib\\]" /etc/pacman.conf; then',
+        '  BACKUP="/etc/pacman.conf.linuxhub-backup-$(date +%Y%m%d-%H%M%S)"',
+        '  sudo cp -a /etc/pacman.conf "$BACKUP"',
+        '  if grep -q "^[[:space:]]*#\\[multilib\\]" /etc/pacman.conf; then',
+        '    sudo sed -i \'/^[[:space:]]*#\\[multilib\\]/s/^[[:space:]]*#//\' /etc/pacman.conf',
+        '    sudo sed -i \'/^\\[multilib\\]/,/^[[:space:]]*$/ s/^[[:space:]]*#Include[[:space:]]*=/Include =/\' /etc/pacman.conf',
+        '  else',
+        '    printf "\\n[multilib]\\nInclude = /etc/pacman.d/mirrorlist\\n" | sudo tee -a /etc/pacman.conf >/dev/null',
+        '  fi',
+        '  ok "Đã bật multilib. Bản backup: $BACKUP"',
+        '  info \"Đã cập nhật cấu hình multilib; thao tác đồng bộ đầy đủ sẽ chạy cùng bước cài package.\"',
+        'else',
+        '  info "multilib đã được bật sẵn."',
+        'fi', '');
+    }
+    if (packages.length) {
+      lines.push('PACKAGES=(');
+      packages.forEach(pkg => lines.push(`  ${JSON.stringify(pkg)}`));
+      lines.push(')', 'info "Đang cài ${#PACKAGES[@]} package..."');
+      if (pm === 'apt') lines.push('progress 60 "Đang cài đặt package"', 'sudo apt-get install -y "${PACKAGES[@]}"');
+      if (pm === 'pacman') lines.push('progress 60 "Đang đồng bộ và cài package"', 'sudo pacman -Syu --needed --noconfirm "${PACKAGES[@]}"');
+      if (pm === 'dnf') lines.push('progress 60 "Đang cài đặt package"', 'sudo dnf install -y "${PACKAGES[@]}"');
+      lines.push('progress 92 "Đã cài package"', 'ok "Cài package hoàn tất."');
+    } else { lines.push('info "Không có package để cài. Chỉ thực hiện các tùy chọn hệ thống đã chọn."'); if (addons.multilib && pm === 'pacman') lines.push('sudo pacman -Syu'); }
+    lines.push('', 'if [[ "${ENABLE_MULTILIB}" == "1" ]]; then', '  info "Multilib đã sẵn sàng. Cài Steam khi cần bằng: sudo pacman -S steam"', 'fi');
+    if (addons.input) lines.push('info "Bước tiếp theo: cài engine Bamboo phù hợp Distro, thêm Bamboo trong Fcitx5 Configuration rồi đăng xuất/đăng nhập lại."');
+    if (addons.ibus) lines.push('info "Bước tiếp theo: cài ibus-bamboo theo nguồn của Distro và chọn IBus trong Input Sources."');
+    if (addons.autocpufreq) lines.push('info "auto-cpufreq chưa được cài. Đọc hướng dẫn upstream, kiểm tra xung đột với TLP trước khi triển khai."');
+    if (addons.tlp) lines.push('info "Kiểm tra power-profiles-daemon trước khi bật TLP: systemctl status power-profiles-daemon tlp"');
+    lines.push('', 'progress 100 "Hoàn tất LinuxHub VN setup"', 'ok "LinuxHub VN setup hoàn tất."', 'info "Đọc log phía trên và khởi động lại nếu Distro yêu cầu."', '');
+    currentScript = lines.join('\n');
+    $('#script-preview').textContent = currentScript;
+    $('#download-script').disabled = false;
+    toast('Đã tạo setup.sh. Hãy đọc script trước khi chạy.');
+  }
+  $('#generate-script').addEventListener('click',generateScript);$('#download-script').addEventListener('click',()=>{if(!currentScript)return;const blob=new Blob([currentScript],{type:'text/x-shellscript;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='setup.sh';a.click();URL.revokeObjectURL(url);toast('Đã tải setup.sh.');});$('#copy-run-script').addEventListener('click',()=>copyText('chmod +x setup.sh && ./setup.sh'));
+  $('#addon-multilib').addEventListener('change',e=>{if(e.target.checked&&$('#script-family').value!=='pacman'){toast('Multilib chỉ có trên Arch Linux / Pacman.');}});$('#script-family').addEventListener('change',()=>{if(selectedApps.has('steam')&&$('#script-family').value==='pacman')$('#addon-multilib').checked=true;if($('#addon-multilib').checked&&$('#script-family').value!=='pacman')toast('Tùy chọn multilib chỉ hoạt động khi chọn Pacman.');});
+  function renderAlternatives(){const q=$('#alternative-search').value.trim().toLowerCase();const rows=D.alternatives.filter(r=>!q||r.join(' ').toLowerCase().includes(q));$('#alternative-table').innerHTML=rows.map(r=>`<tr><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join('')||'<tr><td colspan="3">Không tìm thấy ứng dụng tương đương.</td></tr>';}
+  $('#alternative-search').addEventListener('input',renderAlternatives);renderAlternatives();renderApps();
+
+  document.body.addEventListener('click',e=>{const b=e.target.closest('[data-copy-text]');if(b)copyText(b.dataset.copyText);});
+
+  // Academy progress
+  function renderAcademy(){let completed=0,total=0;$('#learning-grid').innerHTML=D.learning.map(lesson=>{const checks=lesson.items.map((item,i)=>{const id=`${lesson.id}-${i}`;const done=!!academyState[id];if(done)completed++;total++;return `<label class="lesson-check ${done?'done':''}"><input type="checkbox" data-lesson="${id}" ${done?'checked':''}><span>${escapeHtml(item)}</span></label>`;}).join('');return `<article class="learning-card"><div class="learning-card-head"><span>${escapeHtml(lesson.level)}</span><small>${escapeHtml(lesson.time)}</small></div><h3>${escapeHtml(lesson.title)}</h3><div class="lesson-list">${checks}</div></article>`;}).join('');$('#academy-progress-label').textContent=`${completed} / ${total} nội dung đã hoàn thành`;$ ('#academy-progress-bar').style.width=(total?completed/total*100:0)+'%';}
+  document.body.addEventListener('change',e=>{const c=e.target.closest('[data-lesson]');if(c){academyState[c.dataset.lesson]=c.checked;localStorage.setItem(STORAGE.academy,JSON.stringify(academyState));renderAcademy();}});$('#reset-academy').addEventListener('click',()=>{if(!confirm('Đặt lại toàn bộ tiến độ học?'))return;academyState={};localStorage.removeItem(STORAGE.academy);renderAcademy();});renderAcademy();
+
+  // Rice gallery
+  $('#rice-grid').innerHTML=D.rice.map(r=>`<article class="rice-card"><div class="rice-preview" style="--rice-gradient:${r.accent}"><div class="rice-window"><i></i><i></i><i></i><span>${escapeHtml(r.de)} · ${escapeHtml(r.style)}</span></div></div><div class="rice-card-body"><h3>${escapeHtml(r.name)}</h3><p>${escapeHtml(r.description)}</p><div class="component-list">${r.components.map(c=>`<span>${escapeHtml(c)}</span>`).join('')}</div><div class="rice-foot"><small>${escapeHtml(r.style)}</small><button class="mini-action bookmark-btn" data-bookmark-id="${r.id}" data-title="${escapeHtml(r.name)}" data-href="#customization" type="button">☆ Lưu</button></div></div></article>`).join('');
+
+  // Rescue cards
+  function renderRescue(){const q=$('#rescue-search').value.trim().toLowerCase();const rows=D.rescue.filter(r=>!q||[r.title,r.tag,r.summary,r.steps.join(' '),r.commands.join(' ')].join(' ').toLowerCase().includes(q));$('#rescue-grid').innerHTML=rows.map(r=>`<article class="rescue-card"><div class="rescue-card-head"><div><h3>${escapeHtml(r.title)}</h3><span class="rescue-tag">${escapeHtml(r.tag)}</span></div><button class="mini-action bookmark-btn" data-bookmark-id="rescue-${r.id}" data-title="${escapeHtml(r.title)}" data-href="#rescue" type="button">☆ Lưu</button></div><p>${escapeHtml(r.summary)}</p><details><summary>Xem checklist xử lý và lệnh tham khảo</summary><ol class="rescue-steps">${r.steps.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol>${r.commands.map((cmd,i)=>`<div class="rescue-code"><code>${escapeHtml(cmd)}</code><button class="mini-action" data-copy-rescue="${r.id}-${i}" type="button">Copy</button></div>`).join('')}<p class="rescue-note">${escapeHtml(r.note)}</p></details></article>`).join('')||'<div class="empty-state">Không tìm thấy hướng dẫn phù hợp.</div>';}
+  $('#rescue-search').addEventListener('input',renderRescue);document.body.addEventListener('click',e=>{const b=e.target.closest('[data-copy-rescue]');if(b){const [rid,index]=b.dataset.copyRescue.split('-');const item=D.rescue.find(x=>x.id===rid);if(item)copyText(item.commands[Number(index)]||'');}});renderRescue();
+
+  // Global search / command palette
+  const searchOverlay=$('#search-overlay'), searchInput=$('#global-search'), searchResults=$('#search-results');let searchItems=[], activeSearch=0;
+  function buildSearchIndex(){searchItems=[];const sections=[['overview','Tổng quan','Bắt đầu với LinuxHub VN'],['discover','Khám phá & Distro','Hardware Checker, Distro Finder, Distro Comparison, DE và WM'],['installation','Cài đặt Linux & Dual-Boot','USB boot, phân vùng, UEFI, Secure Boot, Live USB'],['toolkit','Linux Toolkit','Chmod, Command Explainer, Package Manager Converter, Terminal Playground'],['software','Software Center','Ứng dụng, setup.sh, Windows sang Linux'],['academy','Linux Academy','Lộ trình và bài học Linux'],['customization','Customization Studio','Rice, Themes, Dotfiles'],['rescue','Rescue Center','GRUB, Wi-Fi, giờ, dung lượng, bộ gõ'],['community','Community & Knowledge','Đóng góp và phản hồi']];
+    sections.forEach(s=>searchItems.push({title:s[1],desc:s[2],href:'#'+s[0],icon:'◈',keywords:s.join(' ').toLowerCase()}));
+    D.distros.forEach(d=>searchItems.push({title:d.name,desc:d.description,href:'#discover',icon:'🐧',keywords:[d.name,d.family,d.pm,d.tags.join(' ')].join(' ').toLowerCase()}));
+    D.commands.forEach(c=>searchItems.push({title:c.cmd,desc:c.desc,href:'#toolkit',icon:'⌘',keywords:[c.cmd,c.cat,c.desc].join(' ').toLowerCase()}));
+    D.desktops.forEach(d=>searchItems.push({title:d.name,desc:d.feel,href:'#discover',icon:'▧',keywords:[d.name,d.kind,d.best,d.wayland].join(' ').toLowerCase()}));
+    D.learning.forEach(l=>searchItems.push({title:l.title,desc:l.level+' · '+l.time,href:'#academy',icon:'▤',keywords:[l.title,l.level,l.items.join(' ')].join(' ').toLowerCase()}));
+    D.rice.forEach(r=>searchItems.push({title:r.name,desc:r.description,href:'#customization',icon:'✳',keywords:[r.name,r.style,r.de,r.components.join(' ')].join(' ').toLowerCase()}));
+    D.apps.forEach(a=>searchItems.push({title:a.name,desc:a.desc,href:'#software',icon:'▦',keywords:[a.name,a.category,a.alt].join(' ').toLowerCase()}));
+    D.rescue.forEach(r=>searchItems.push({title:r.title,desc:r.summary,href:'#rescue',icon:'✚',keywords:[r.title,r.tag,r.summary].join(' ').toLowerCase()}));
+  }
+  function renderSearch(){const q=searchInput.value.trim().toLowerCase();const rows=(q?searchItems.filter(x=>x.keywords.includes(q)||x.title.toLowerCase().includes(q)):searchItems.filter(x=>['discover','toolkit','software','academy','rescue'].some(s=>x.href==='#'+s))).slice(0,10);activeSearch=0;searchResults.innerHTML=rows.length?rows.map((r,i)=>`<button class="search-result ${i===0?'active':''}" type="button" data-search-href="${r.href}" data-search-title="${escapeHtml(r.title)}"><span class="search-result-icon">${r.icon}</span><span><strong>${escapeHtml(r.title)}</strong><small>${escapeHtml(r.desc)}</small></span><kbd>↵</kbd></button>`).join(''):'<div class="search-empty">Không tìm thấy kết quả. Thử từ khóa khác.</div>';}
+  function openSearch(){searchOverlay.classList.remove('hidden');searchInput.value='';renderSearch();setTimeout(()=>searchInput.focus(),20);}
+  function closeSearch(){searchOverlay.classList.add('hidden');$('#search-open').focus();}
+  $('#search-open').addEventListener('click',openSearch);searchOverlay.addEventListener('click',e=>{if(e.target===searchOverlay)closeSearch();});searchInput.addEventListener('input',renderSearch);
+  searchResults.addEventListener('click',e=>{const b=e.target.closest('[data-search-href]');if(b){const href=b.dataset.searchHref;closeSearch();addRecent(b.dataset.searchTitle,href);$(href)?.scrollIntoView({behavior:'smooth'});}});
+  searchInput.addEventListener('keydown',e=>{const items=$$('.search-result',searchResults);if(e.key==='ArrowDown'){e.preventDefault();activeSearch=Math.min(activeSearch+1,items.length-1);}else if(e.key==='ArrowUp'){e.preventDefault();activeSearch=Math.max(0,activeSearch-1);}else if(e.key==='Enter'){e.preventDefault();items[activeSearch]?.click();}items.forEach((item,i)=>item.classList.toggle('active',i===activeSearch));});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}if(e.key==='Escape'&&!searchOverlay.classList.contains('hidden'))closeSearch();});
+  buildSearchIndex();
+
+  // Highlight current sidebar item while scrolling
+  const navLinks=$$('.side-link[data-nav]');if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}});},{rootMargin:'-25% 0px -65% 0px'});$$('main section[id]').forEach(section=>observer.observe(section));}
+  renderWorkspace();
+
+  // PWA service worker, only over HTTP(S) (e.g. GitHub Pages / local dev server)
+  if('serviceWorker'in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+
+</script>
 </body>
 </html>
