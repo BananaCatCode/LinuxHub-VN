@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxHub VN - Cẩm Nang Linux & Bộ Công Cụ Tương Tác</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Be Vietnam Pro', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        terminal: {
+                            bg: '#090d16',
+                            card: '#111827',
+                            surface: '#1f2937',
+                            green: '#10b981',
+                            greenGlow: 'rgba(16, 185, 129, 0.25)',
+                            purple: '#8b5cf6',
+                            orange: '#f97316'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & terminal effects */
+        body {
+            background-color: #090d16;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .terminal-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .cursor-blink::after {
+            content: '▋';
+            animation: blink 1s step-start infinite;
+            color: #10b981;
+            margin-left: 4px;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="terminal-grid antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- Toast Notification (Thay thế alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-emerald-500/60 text-emerald-400 px-4 py-3 rounded-xl shadow-2xl shadow-emerald-500/10 flex items-center gap-3 font-mono text-sm">
+            <i class="fa-solid fa-terminal text-emerald-400"></i>
+            <span id="toast-message">Đã sao chép lệnh vào Clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#090d16]/85 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-all duration-300">
+                        <i class="fa-brands fa-linux text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-white">LinuxHub<span class="text-emerald-400">.vn</span></span>
+                        <span class="block text-[10px] font-mono text-slate-400 -mt-1">root@freedom:~#</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-1 text-xs font-medium max-w-[68vw] overflow-x-auto whitespace-nowrap no-scrollbar">
+                    <a href="#quiz" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Distro</a>
+                    <a href="#distros" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Kho Distro</a>
+                    <a href="#de-compare" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">DE/WM</a>
+                    <a href="#installer" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Cài App</a>
+                    <a href="#win-alt" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Win → Linux</a>
+                    <a href="#tools" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Chmod & Giải mã</a>
+                    <a href="#commands" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Terminal</a>
+                    <a href="#rescue" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Cứu hộ</a>
+                    <a href="#rice" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Rice</a>
+                    <a href="#guide" class="px-2 py-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/60 transition">Dual-Boot</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#installer" class="hidden sm:inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded-xl text-sm transition shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Tạo Lệnh Cài App</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1 max-h-[75vh] overflow-y-auto">
+            <a href="#quiz" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">1. Trắc nghiệm chọn Distro</a>
+            <a href="#distros" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">2. Kho tàng Distro</a>
+            <a href="#de-compare" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">3. So sánh DE / WM</a>
+            <a href="#installer" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">4. Cài ứng dụng & setup.sh</a>
+            <a href="#win-alt" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">5. Windows → Linux</a>
+            <a href="#tools" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">6. Chmod & giải mã lệnh</a>
+            <a href="#commands" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">7. Cẩm nang Terminal</a>
+            <a href="#rescue" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">8. Trung tâm cứu hộ</a>
+            <a href="#rice" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">9. Rice & Dotfiles</a>
+            <a href="#guide" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400">10. Cài đặt & Dual-Boot</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+        <!-- Decorative Glow -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-[350px] h-[250px] bg-purple-600/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-xs font-mono text-emerald-400 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Open Source • Tự Do • Hiệu Năng Cao</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-6">
+                        Làm Chủ Thế Giới <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-purple-400">Hệ Điều Hành Linux</span>
+                    </h1>
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Từ người mới chuyển từ Windows/macOS sang tìm kiếm sự ổn định, đến các lập trình viên và chuyên gia hệ thống tối ưu từng nhân CPU. Tất cả hướng dẫn, công cụ chọn Distro và sinh lệnh cài đặt tự động đều ở đây.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#quiz" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Tìm Distro Phù Hợp Với Bạn</span>
+                        </a>
+                        <a href="#commands" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-terminal text-emerald-400"></i>
+                            <span>Tra Cứu Lệnh Terminal</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl font-bold text-white font-mono">12+</div>
+                            <div class="text-xs text-slate-400">Distro chọn lọc</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-emerald-400 font-mono">5 Hệ</div>
+                            <div class="text-xs text-slate-400">Trình quản lý gói</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-purple-400 font-mono">100%</div>
+                            <div class="text-xs text-slate-400">Mã nguồn mở</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Terminal Window Mockup -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-[#0d1320] border border-slate-700/80 shadow-2xl overflow-hidden">
+                        <!-- Terminal Header -->
+                        <div class="bg-slate-800/90 px-4 py-3 flex items-center justify-between border-b border-slate-700/80">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">neofetch — zsh</span>
+                            <span class="text-xs font-mono text-emerald-400">bash</span>
+                        </div>
+                        <!-- Terminal Body -->
+                        <div class="p-5 font-mono text-xs sm:text-sm space-y-3 text-slate-300 leading-relaxed">
+                            <div>
+                                <span class="text-emerald-400 font-bold">user@linuxhub</span>:<span class="text-purple-400">~</span>$ neofetch --short
+                            </div>
+                            <div class="grid grid-cols-12 gap-3 items-center py-2 bg-slate-900/60 rounded-xl p-3 border border-slate-800">
+                                <div class="col-span-4 text-center text-emerald-400">
+                                    <i class="fa-brands fa-linux text-5xl sm:text-6xl"></i>
+                                </div>
+                                <div class="col-span-8 space-y-1 text-xs">
+                                    <p><span class="text-emerald-400 font-bold">OS:</span> Linux Kernel 6.12+ LTS</p>
+                                    <p><span class="text-emerald-400 font-bold">Shell:</span> zsh / bash / fish</p>
+                                    <p><span class="text-emerald-400 font-bold">DE:</span> KDE Plasma 6 / GNOME 47</p>
+                                    <p><span class="text-emerald-400 font-bold">Pkgs:</span> apt, pacman, dnf, flatpak</p>
+                                    <p><span class="text-emerald-400 font-bold">Uptime:</span> 99.99% Stability</p>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-emerald-400 font-bold">user@linuxhub</span>:<span class="text-purple-400">~</span>$ <span id="typing-cmd" class="text-amber-300 cursor-blink">sudo pacman -Syu freedom</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. DISTRO CHOOSER QUIZ -->
+    <section id="quiz" class="py-16 lg:py-24 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">Interactive Advisor</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Trắc Nghiệm Gợi Ý Distro Chuẩn Xác</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl mx-auto">Trả lời 3 câu hỏi nhanh về kinh nghiệm và nhu cầu sử dụng, hệ thống sẽ phân tích và đề xuất bản phân phối Linux hoàn hảo nhất dành cho bạn.</p>
+            </div>
+
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <!-- Quiz Steps Container -->
+                <div id="quiz-container" class="space-y-8">
+                    <!-- Question 1 -->
+                    <div>
+                        <label class="block text-sm font-mono text-emerald-400 mb-2">Bước 01 / 03</label>
+                        <h3 class="text-lg sm:text-xl font-semibold text-white mb-4">Trình độ sử dụng Linux hiện tại của bạn?</h3>
+                        <div class="grid sm:grid-cols-3 gap-3" id="q1-options">
+                            <button type="button" data-value="beginner" class="quiz-opt-1 text-left p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-white">Người mới (Beginner)</span>
+                                    <i class="fa-solid fa-seedling text-emerald-400"></i>
+                                </div>
+                                <p class="text-xs text-slate-400">Mới từ Windows/macOS sang, cần dễ dùng, ít gõ lệnh.</p>
+                            </button>
+                            <button type="button" data-value="intermediate" class="quiz-opt-1 text-left p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-white">Có kinh nghiệm</span>
+                                    <i class="fa-solid fa-layer-group text-purple-400"></i>
+                                </div>
+                                <p class="text-xs text-slate-400">Đã quen Terminal cơ bản, thích công nghệ mới & tùy biến.</p>
+                            </button>
+                            <button type="button" data-value="expert" class="quiz-opt-1 text-left p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-white">Chuyên gia (Expert)</span>
+                                    <i class="fa-solid fa-microchip text-orange-400"></i>
+                                </div>
+                                <p class="text-xs text-slate-400">Muốn kiểm soát 100% hệ thống, tối ưu kernel hoặc chuyên ngành.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div>
+                        <label class="block text-sm font-mono text-emerald-400 mb-2">Bước 02 / 03</label>
+                        <h3 class="text-lg sm:text-xl font-semibold text-white mb-4">Mục đích sử dụng chính của bạn là gì?</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="q2-options">
+                            <button type="button" data-value="daily" class="quiz-opt-2 p-3.5 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 text-center transition">
+                                <i class="fa-solid fa-briefcase text-xl text-emerald-400 mb-2 block"></i>
+                                <span class="text-sm font-semibold text-white block">Văn phòng & Học tập</span>
+                            </button>
+                            <button type="button" data-value="dev" class="quiz-opt-2 p-3.5 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 text-center transition">
+                                <i class="fa-solid fa-code text-xl text-purple-400 mb-2 block"></i>
+                                <span class="text-sm font-semibold text-white block">Lập trình & DevOps</span>
+                            </button>
+                            <button type="button" data-value="gaming" class="quiz-opt-2 p-3.5 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 text-center transition">
+                                <i class="fa-solid fa-gamepad text-xl text-orange-400 mb-2 block"></i>
+                                <span class="text-sm font-semibold text-white block">Chơi Game & Đồ họa</span>
+                            </button>
+                            <button type="button" data-value="security" class="quiz-opt-2 p-3.5 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 text-center transition">
+                                <i class="fa-solid fa-shield-halved text-xl text-rose-400 mb-2 block"></i>
+                                <span class="text-sm font-semibold text-white block">Bảo mật / Pentest</span>
+                            </button>
+                            <button type="button" data-value="oldpc" class="quiz-opt-2 p-3.5 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 text-center transition col-span-2 sm:col-span-1">
+                                <i class="fa-solid fa-feather text-xl text-sky-400 mb-2 block"></i>
+                                <span class="text-sm font-semibold text-white block">Máy cấu hình yếu</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div>
+                        <label class="block text-sm font-mono text-emerald-400 mb-2">Bước 03 / 03</label>
+                        <h3 class="text-lg sm:text-xl font-semibold text-white mb-4">Phong cách giao diện (Desktop Environment) yêu thích?</h3>
+                        <div class="grid sm:grid-cols-3 gap-3" id="q3-options">
+                            <button type="button" data-value="windows" class="quiz-opt-3 text-left p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 transition">
+                                <span class="font-bold text-white block mb-1"><i class="fa-brands fa-windows text-sky-400 mr-1.5"></i> Giống Windows</span>
+                                <p class="text-xs text-slate-400">Thanh Taskbar dưới đáy, Start Menu quen thuộc (Cinnamon, KDE).</p>
+                            </button>
+                            <button type="button" data-value="macos" class="quiz-opt-3 text-left p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 transition">
+                                <span class="font-bold text-white block mb-1"><i class="fa-brands fa-apple text-slate-200 mr-1.5"></i> Hiện đại / Giống macOS</span>
+                                <p class="text-xs text-slate-400">Thanh Dock tinh tế, cử chỉ vuốt mượt mà (GNOME, COSMIC).</p>
+                            </button>
+                            <button type="button" data-value="minimal" class="quiz-opt-3 text-left p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-500/60 transition">
+                                <span class="font-bold text-white block mb-1"><i class="fa-solid fa-terminal text-emerald-400 mr-1.5"></i> Tối giản / Tự cấu hình</span>
+                                <p class="text-xs text-slate-400">Siêu nhẹ hoặc Window Manager (XFCE, Hyprland, i3wm).</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Submit Quiz Button -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-800">
+                        <span id="quiz-status" class="text-xs font-mono text-slate-400">Vui lòng chọn đủ 3 tiêu chí để nhận kết quả.</span>
+                        <button id="btn-recommend" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>Phân Tích & Gợi Ý Distro</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Box (Hidden initially) -->
+                <div id="quiz-result" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-emerald-500/50 animate-fade-in">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                        <div>
+                            <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Kết quả đề xuất tối ưu nhất:</span>
+                            <h4 id="res-name" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Linux Mint (Cinnamon)</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span id="res-base" class="px-3 py-1 rounded-lg bg-slate-800 text-xs font-mono text-purple-300 border border-purple-500/30">Base: Ubuntu / Debian</span>
+                            <span id="res-pkg" class="px-3 py-1 rounded-lg bg-slate-800 text-xs font-mono text-emerald-300 border border-emerald-500/30">Pkg: apt / flatpak</span>
+                        </div>
+                    </div>
+                    <p id="res-reason" class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed"></p>
+                    <div class="mt-5 grid sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+                            <div class="text-xs font-mono text-slate-400 mb-1.5">Lệnh cập nhật hệ thống đầu tiên sau khi cài:</div>
+                            <div class="flex items-center justify-between gap-2">
+                                <code id="res-cmd" class="text-xs sm:text-sm font-mono text-emerald-400">sudo apt update && sudo apt upgrade -y</code>
+                                <button onclick="copyText(document.getElementById('res-cmd').innerText)" class="p-2 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-300 transition" title="Sao chép">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end gap-3">
+                            <a id="res-link" href="#installer" class="w-full sm:w-auto text-center px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                                Cài Ứng Dụng Cho Distro Này <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KHO TÀNG DISTRO (FILTERABLE DIRECTORY) -->
+    <section id="distros" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/30">Distro Repository</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Kho Tàng Bản Phân Phối Linux</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl">Khám phá các bản phân phối tiêu biểu được phân loại rõ ràng theo từng cấp độ người dùng.</p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
+                    <button type="button" data-filter="all" class="distro-filter active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition">Tất cả (12)</button>
+                    <button type="button" data-filter="beginner" class="distro-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">Người mới</button>
+                    <button type="button" data-filter="intermediate" class="distro-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">Trung cấp</button>
+                    <button type="button" data-filter="expert" class="distro-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">Chuyên gia & Chuyên biệt</button>
+                </div>
+            </div>
+
+            <!-- Distro Cards Grid -->
+            <div id="distro-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Cards rendered dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3A. DESKTOP ENVIRONMENT & WINDOW MANAGER COMPARISON -->
+    <section id="de-compare" class="py-16 lg:py-24 bg-slate-950/35 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-mono uppercase tracking-widest text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/30">Desktop Environment vs Window Manager</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">So Sánh Môi Trường Giao Diện (DE &amp; WM)</h2>
+                <p class="text-slate-400 mt-2">Distro là bản phân phối hệ điều hành; DE/WM là lớp giao diện và cách quản lý cửa sổ. Mức RAM chỉ là ước lượng tham khảo, thay đổi theo phiên bản, dịch vụ nền, driver và phần cứng.</p>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-[#111827]">
+                <table class="min-w-[900px] w-full text-sm text-left">
+                    <thead class="bg-slate-950 text-slate-400 text-xs uppercase font-mono">
+                        <tr><th class="p-4">DE / WM</th><th class="p-4">RAM idle ước tính</th><th class="p-4">Wayland</th><th class="p-4">NVIDIA</th><th class="p-4">Distro gợi ý</th></tr>
+                    </thead>
+                    <tbody id="de-compare-body" class="divide-y divide-slate-800"></tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">* Không có con số RAM idle cố định cho mọi máy. So sánh chỉ nên dùng để định hướng, không phải benchmark tuyệt đối.</p>
+        </div>
+    </section>
+
+    <!-- 4. MULTI-DISTRO APP INSTALLER & CHEATSHEET -->
+    <section id="installer" class="py-16 lg:py-24 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/30">Package Generator</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Trung Tâm Cài Đặt Ứng Dụng Đa Nền Tảng</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl mx-auto">Chọn hệ điều hành của bạn và tích vào các phần mềm cần thiết. Hệ thống sẽ tự động biên dịch dòng lệnh cài đặt chuẩn xác chỉ với 1 lần chạy.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Left Configuration Panel -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Step 1: Select OS / Package Manager -->
+                    <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6">
+                        <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs flex items-center justify-center">1</span>
+                            Chọn Hệ Điều Hành / Trình Quản Lý Gói
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="os-selector">
+                            <button type="button" data-os="ubuntu" class="os-btn active p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-left transition">
+                                <div class="font-bold text-sm text-white">Ubuntu / Mint / Debian</div>
+                                <div class="text-xs font-mono text-emerald-400 mt-0.5">sudo apt install</div>
+                            </button>
+                            <button type="button" data-os="arch" class="os-btn p-3 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-slate-600 text-left transition">
+                                <div class="font-bold text-sm text-white">Arch / CachyOS / Manjaro</div>
+                                <div class="text-xs font-mono text-sky-400 mt-0.5">pacman / yay -S</div>
+                            </button>
+                            <button type="button" data-os="fedora" class="os-btn p-3 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-slate-600 text-left transition">
+                                <div class="font-bold text-sm text-white">Fedora Workstation</div>
+                                <div class="text-xs font-mono text-purple-400 mt-0.5">sudo dnf install</div>
+                            </button>
+                            <button type="button" data-os="flatpak" class="os-btn p-3 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-slate-600 text-left transition">
+                                <div class="font-bold text-sm text-white">Universal (Flatpak)</div>
+                                <div class="text-xs font-mono text-amber-400 mt-0.5">flatpak install flathub</div>
+                            </button>
+                            <button type="button" data-os="snap" class="os-btn p-3 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-slate-600 text-left transition col-span-2 sm:col-span-2">
+                                <div class="font-bold text-sm text-white">Universal (Snapcraft)</div>
+                                <div class="text-xs font-mono text-orange-400 mt-0.5">sudo snap install</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Select Apps -->
+                    <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs flex items-center justify-center">2</span>
+                                Chọn Các Ứng Dụng Cần Cài Đặt
+                            </h3>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" id="btn-select-starter" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition">+ Combo Cơ Bản</button>
+                                <button type="button" id="btn-select-dev" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30 hover:bg-purple-500/25 transition">+ Combo Dev</button>
+                                <button type="button" id="btn-clear-apps" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">Bỏ chọn hết</button>
+                            </div>
+                        </div>
+
+                        <!-- Category Filter Tabs for Apps -->
+                        <div class="flex flex-wrap gap-1.5 mb-4 pb-3 border-b border-slate-800/80" id="app-cat-tabs">
+                            <button type="button" data-appcat="all" class="app-cat-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">Tất cả (23)</button>
+                            <button type="button" data-appcat="browser" class="app-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">Trình duyệt & Mạng xã hội</button>
+                            <button type="button" data-appcat="dev" class="app-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">Lập trình & DevOps</button>
+                            <button type="button" data-appcat="office" class="app-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">Văn phòng & Đồ họa</button>
+                            <button type="button" data-appcat="media" class="app-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">Đa phương tiện & Tiện ích</button>
+                        </div>
+
+                        <div id="apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <!-- Apps checkboxes generated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Post-install system tweaks -->
+                    <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 space-y-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-sliders text-amber-400"></i> Tinh Chỉnh Sau Cài Đặt</h3>
+                            <p class="text-xs text-slate-400 mt-1">Các tùy chọn này sẽ được thêm vào file <code class="text-emerald-400">setup.sh</code>, không chạy ngay trên trình duyệt.</p>
+                        </div>
+                        <label class="block text-xs text-slate-300">
+                            Bộ gõ tiếng Việt
+                            <select id="setup-ime" class="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                <option value="none">Không cài</option>
+                                <option value="fcitx5" selected>Fcitx5-Bamboo (khuyên dùng cho cấu hình mới)</option>
+                                <option value="ibus">IBus-Bamboo (legacy / cần IBus)</option>
+                            </select>
+                            <span class="block text-[11px] text-slate-500 mt-1">Sau khi cài có thể cần đăng xuất/đăng nhập và chọn Bamboo trong Input Sources. IBus-Bamboo có thể không được duy trì tích cực; Fcitx5 là lựa chọn mới hơn.</span>
+                        </label>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-800 bg-slate-950/70 cursor-pointer">
+                                <input type="checkbox" id="setup-fonts" class="mt-0.5 rounded text-emerald-500 bg-slate-900 border-slate-700">
+                                <span><b class="block text-xs text-white">Font tương thích Windows</b><small class="text-[11px] text-slate-400">Microsoft core fonts trên APT; bản thay thế Liberation trên Fedora.</small></span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-800 bg-slate-950/70 cursor-pointer">
+                                <input type="checkbox" id="setup-tlp" class="mt-0.5 rounded text-emerald-500 bg-slate-900 border-slate-700">
+                                <span><b class="block text-xs text-white">TLP tiết kiệm pin</b><small class="text-[11px] text-slate-400">Cài TLP và bật dịch vụ systemd; kiểm tra xung đột power profile trước khi dùng.</small></span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-800 bg-slate-950/70 cursor-pointer sm:col-span-2">
+                                <input type="checkbox" id="setup-multilib" class="mt-0.5 rounded text-emerald-500 bg-slate-900 border-slate-700">
+                                <span><b class="block text-xs text-white">Bật multilib trên Arch (Steam / ứng dụng 32-bit)</b><small class="text-[11px] text-slate-400">Chỉ áp dụng khi chọn Arch/CachyOS/Manjaro; tạo bản sao pacman.conf trước khi sửa.</small></span>
+                            </label>
+                        </div>
+                        <div class="rounded-xl bg-amber-500/10 border border-amber-500/20 p-3 text-xs text-amber-200">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> Script sẽ yêu cầu quyền sudo khi cần. Hãy đọc nội dung file trước khi chạy; font Microsoft có thể yêu cầu xác nhận điều khoản bản quyền.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Terminal Output -->
+                <div class="lg:col-span-5">
+                    <div class="sticky top-24 bg-[#0b101b] border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="bg-slate-800/90 px-4 py-3 flex items-center justify-between border-b border-slate-700">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-terminal text-emerald-400 text-sm"></i>
+                                <span class="text-xs font-mono text-slate-200 font-semibold">Terminal Command Output</span>
+                            </div>
+                            <span id="selected-count" class="text-xs font-mono bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded">3 ứng dụng</span>
+                        </div>
+
+                        <div class="p-5 space-y-4">
+                            <p class="text-xs text-slate-400">Mở Terminal trên máy Linux của bạn (<kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200 border border-slate-700">Ctrl + Alt + T</kbd>), dán lệnh dưới đây và nhấn Enter:</p>
+
+                            <div class="relative group">
+                                <pre id="generated-command" class="bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs sm:text-sm text-emerald-400 whitespace-pre-wrap break-all leading-relaxed min-h-[140px] max-h-[340px] overflow-y-auto">sudo apt update && sudo apt install -y git curl neovim</pre>
+                            </div>
+
+                            <div id="os-note" class="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 p-3 rounded-xl flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info mt-0.5 shrink-0"></i>
+                                <span>Dành cho Ubuntu, Linux Mint, Pop!_OS, Debian.</span>
+                            </div>
+
+                            <button type="button" id="btn-copy-installer" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Sao Chép Lệnh Cài Đặt</span>
+                            </button>
+                            <button type="button" id="btn-download-setup" class="w-full py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/15">
+                                <i class="fa-solid fa-file-arrow-down"></i>
+                                <span>Tải file setup.sh hoàn chỉnh</span>
+                            </button>
+                            <p id="setup-generator-note" class="text-[11px] text-slate-500 text-center">File gồm cài ứng dụng, bước kiểm tra lỗi, thông báo màu và tiến trình.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4A. WINDOWS TO LINUX SOFTWARE ALTERNATIVE FINDER -->
+    <section id="win-alt" class="py-16 lg:py-24 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/30">Windows → Linux</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Bảng Chuyển Đổi Phần Mềm Windows → Linux</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl">Tra cứu ứng dụng Linux tương đương và phân biệt rõ phần mềm thay thế với cách chạy ứng dụng Windows gốc.</p>
+                </div>
+                <div class="w-full md:w-80">
+                    <input id="alt-search" type="search" placeholder="Tìm IDM, Office, Photoshop..." class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none">
+                </div>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-[#111827]">
+                <table class="min-w-[760px] w-full text-sm text-left">
+                    <thead class="bg-slate-950 text-slate-400 text-xs uppercase font-mono"><tr><th class="p-4">Ứng dụng Windows</th><th class="p-4">Phần mềm Linux tương đương</th><th class="p-4">Chạy app Windows gốc</th><th class="p-4">Ghi chú</th></tr></thead>
+                    <tbody id="alt-table-body" class="divide-y divide-slate-800"></tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">Wine/Bottles/Proton không đảm bảo mọi phần mềm Windows đều hoạt động. Office 365 và Adobe bản desktop có thể không tương thích đầy đủ; hãy kiểm tra nhu cầu trước khi chuyển hẳn.</p>
+        </div>
+    </section>
+
+    <!-- 4B. CHMOD CALCULATOR & COMMAND EXPLAINER -->
+    <section id="tools" class="py-16 lg:py-24 bg-slate-900/35 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">Interactive CLI Utilities</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Máy Tính Phân Quyền <code class="text-amber-400">chmod</code> &amp; Giải Mã Lệnh</h2>
+                <p class="text-slate-400 mt-2">Tích chọn Read / Write / Execute để tính mã quyền, hoặc dán lệnh để xem từng tham số đang làm gì.</p>
+            </div>
+            <div class="grid lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 bg-[#111827] border border-slate-800 rounded-2xl p-6 space-y-5">
+                    <div class="flex items-center justify-between gap-3"><h3 class="text-lg font-bold text-white">Máy Tính Quyền chmod</h3><span class="text-xs font-mono text-slate-500">Octal / Symbolic</span></div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-center text-xs">
+                            <thead class="bg-slate-950 text-slate-400 font-mono"><tr><th class="py-3 px-2 text-left">Đối tượng</th><th class="py-3 px-2">Read (4)</th><th class="py-3 px-2">Write (2)</th><th class="py-3 px-2">Execute (1)</th></tr></thead>
+                            <tbody class="divide-y divide-slate-800 bg-slate-900/60">
+                                <tr><td class="py-3 px-2 text-left font-semibold text-white">Owner</td><td><input id="chmod-ur" type="checkbox" checked class="chmod-check"></td><td><input id="chmod-uw" type="checkbox" checked class="chmod-check"></td><td><input id="chmod-ux" type="checkbox" checked class="chmod-check"></td></tr>
+                                <tr><td class="py-3 px-2 text-left font-semibold text-white">Group</td><td><input id="chmod-gr" type="checkbox" checked class="chmod-check"></td><td><input id="chmod-gw" type="checkbox" class="chmod-check"></td><td><input id="chmod-gx" type="checkbox" checked class="chmod-check"></td></tr>
+                                <tr><td class="py-3 px-2 text-left font-semibold text-white">Others / Public</td><td><input id="chmod-or" type="checkbox" checked class="chmod-check"></td><td><input id="chmod-ow" type="checkbox" class="chmod-check"></td><td><input id="chmod-ox" type="checkbox" checked class="chmod-check"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setChmodPreset(7,5,5)" class="text-xs font-mono px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">755</button>
+                        <button type="button" onclick="setChmodPreset(6,4,4)" class="text-xs font-mono px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">644</button>
+                        <button type="button" onclick="setChmodPreset(6,0,0)" class="text-xs font-mono px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">600</button>
+                        <button type="button" onclick="setChmodPreset(7,7,7)" class="text-xs font-mono px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30">777 · Rất rộng</button>
+                    </div>
+                    <label class="block text-xs text-slate-400">Đường dẫn file / thư mục
+                        <input id="chmod-path" value="ten_file" class="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-emerald-500">
+                    </label>
+                    <label class="flex items-center gap-2 text-xs text-slate-300"><input id="chmod-recursive" type="checkbox" class="rounded text-emerald-500"> Áp dụng đệ quy <code class="text-amber-300">-R</code> cho nội dung bên trong</label>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between"><span class="text-xs text-slate-400">Mã quyền (Octal)</span><strong id="chmod-octal" class="text-2xl font-mono text-cyan-300">755</strong></div>
+                        <div class="text-xs text-slate-400">Symbolic: <code id="chmod-symbolic" class="font-mono text-cyan-300">rwxr-xr-x</code></div>
+                        <code id="chmod-command" class="block text-sm font-mono font-bold text-emerald-400 break-all">chmod 755 ten_file</code>
+                        <button type="button" id="chmod-copy" class="w-full mt-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-xs font-semibold text-slate-200">Copy câu lệnh</button>
+                    </div>
+                    <p id="chmod-warning" class="text-[11px] text-amber-300">Quyền 755 thường dùng cho thư mục / script; hãy kiểm tra đường dẫn trước khi áp dụng.</p>
+                </div>
+
+                <div class="lg:col-span-7 bg-[#111827] border border-slate-800 rounded-2xl p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-lg font-bold text-white">Bộ Giải Mã Lệnh Phức Tạp</h3><span class="text-xs font-mono text-cyan-400">Phân tích tại trình duyệt</span></div>
+                    <div id="explainer-presets" class="flex flex-wrap gap-2"></div>
+                    <label class="block text-xs text-slate-400">Dán câu lệnh cần giải thích
+                        <textarea id="explainer-input" rows="3" spellcheck="false" class="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm font-mono text-white focus:outline-none focus:border-cyan-500" placeholder="Ví dụ: tar -xzvf archive.tar.gz"></textarea>
+                    </label>
+                    <div class="flex flex-wrap gap-2"><button type="button" id="explainer-run" class="px-4 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-bold">Giải mã lệnh</button><button type="button" id="explainer-copy" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm">Copy lệnh</button></div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                        <div class="text-[10px] font-mono text-slate-500 mb-2">CÂU LỆNH ĐÃ TÔ MÀU</div>
+                        <div id="explainer-highlight" class="font-mono text-sm leading-8 break-words text-white">tar -xzvf archive.tar.gz</div>
+                        <div class="flex flex-wrap gap-3 mt-3 text-[10px] text-slate-500"><span><i class="fa-solid fa-square text-emerald-400 mr-1"></i>Lệnh</span><span><i class="fa-solid fa-square text-amber-300 mr-1"></i>Cờ / tham số</span><span><i class="fa-solid fa-square text-cyan-300 mr-1"></i>Giá trị</span></div>
+                    </div>
+                    <div id="explainer-warning" class="hidden rounded-xl p-3 text-xs"></div>
+                    <div id="explainer-breakdown" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LINUX COMMAND CHEATSHEET -->
+    <section id="commands" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">CLI Reference</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Cẩm Nang Lệnh Terminal Thực Chiến</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl">Tra cứu nhanh các lệnh từ cơ bản đến quản trị hệ thống, phân quyền, mạng và hệ thống tệp hiện đại (Btrfs/ZFS).</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="cmd-search" placeholder="Tìm lệnh (vd: chmod, tar, btrfs, ss...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-2 mb-8" id="cmd-categories">
+                <button type="button" data-cat="all" class="cmd-cat-btn active px-3.5 py-1.5 rounded-lg text-xs font-mono bg-emerald-500 text-slate-950 font-bold transition">Tất cả</button>
+                <button type="button" data-cat="files" class="cmd-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:text-white transition">File & Thư mục</button>
+                <button type="button" data-cat="perm" class="cmd-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:text-white transition">Phân quyền (chmod/chown)</button>
+                <button type="button" data-cat="sys" class="cmd-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:text-white transition">Tiến trình & Hệ thống</button>
+                <button type="button" data-cat="net" class="cmd-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:text-white transition">Mạng (Network)</button>
+                <button type="button" data-cat="disk" class="cmd-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:text-white transition">Ổ đĩa & Btrfs/ZFS</button>
+            </div>
+
+            <!-- Commands Table/Cards Grid -->
+            <div id="commands-list" class="grid md:grid-cols-2 gap-4">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6A. LINUX TROUBLESHOOTING HUB -->
+    <section id="rescue" class="py-16 lg:py-24 bg-slate-900/35 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10"><span class="text-xs font-mono uppercase tracking-widest text-rose-400 bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/30">Emergency &amp; Troubleshooting</span><h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Trung Tâm Cứu Hộ &amp; Sửa Lỗi Kinh Điển</h2><p class="text-slate-400 mt-2">Các bước xử lý thường gặp khi dùng Linux, Windows và Dual-Boot. Đọc kỹ cảnh báo trước khi chạy lệnh quản trị.</p></div>
+            <div class="grid md:grid-cols-2 gap-5">
+                <article class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-life-ring text-rose-400"></i><h3 class="font-bold text-white">Mất menu GRUB sau Windows Update</h3></div>
+                    <p class="text-xs text-slate-400">Khởi động bằng Live USB cùng kiến trúc UEFI, xác định đúng phân vùng Linux root và EFI bằng <code class="text-cyan-300">lsblk -f</code>. Không đoán tên phân vùng.</p>
+                    <pre class="whitespace-pre-wrap break-all rounded-xl bg-slate-950 border border-slate-800 p-3 text-[11px] leading-relaxed text-emerald-300"># Ví dụ mẫu: thay ROOT_PART và EFI_PART bằng phân vùng đã xác minh
+lsblk -f
+sudo mount /dev/ROOT_PART /mnt
+sudo mkdir -p /mnt/boot/efi
+sudo mount /dev/EFI_PART /mnt/boot/efi
+for d in dev dev/pts proc sys run; do sudo mount --bind /$d /mnt/$d; done
+sudo chroot /mnt
+# Ubuntu / Debian / Mint:
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=GRUB
+update-grub
+exit
+sudo reboot</pre>
+                    <div class="text-[11px] text-amber-300">Chỉ áp dụng cho cài đặt UEFI phù hợp. Nếu root dùng Btrfs subvolume hoặc máy dùng systemd-boot, quy trình mount khác.</div>
+                    <button type="button" class="rescue-copy text-xs px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200" data-copy="lsblk -f">Copy lệnh kiểm tra phân vùng</button>
+                </article>
+                <article class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center gap-2"><i class="fa-regular fa-clock text-amber-400"></i><h3 class="font-bold text-white">Lệch giờ khi Dual-Boot Windows &amp; Linux</h3></div>
+                    <p class="text-xs text-slate-400">Một nguyên nhân thường gặp là Windows và Linux hiểu đồng hồ phần cứng RTC theo hai quy ước khác nhau. Linux thường khuyến nghị RTC ở UTC; dùng local RTC là phương án tương thích.</p>
+                    <pre class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs text-emerald-300">sudo timedatectl set-local-rtc 1 --adjust-system-clock
+timedatectl</pre>
+                    <p class="text-[11px] text-amber-300">Lệnh trên chuyển Linux sang đọc RTC theo giờ địa phương. Cách này có thể phát sinh vấn đề khi đổi múi giờ / DST; nên dùng nhất quán một phương án trên cả hai hệ điều hành.</p>
+                    <button type="button" class="rescue-copy text-xs px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200" data-copy="sudo timedatectl set-local-rtc 1 --adjust-system-clock">Copy lệnh</button>
+                </article>
+                <article class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-keyboard text-cyan-400"></i><h3 class="font-bold text-white">Không gõ được tiếng Việt trong app GTK / Qt / Electron</h3></div>
+                    <p class="text-xs text-slate-400">Kiểm tra framework đang dùng (Fcitx5 hay IBus), trạng thái daemon và session. Các biến dưới đây là ví dụ cho Fcitx5 trong ứng dụng X11 / Electron cũ, không nên áp dụng mù quáng cho mọi Wayland desktop.</p>
+                    <pre class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs text-emerald-300">GTK_IM_MODULE=fcitx
+QT_IM_MODULE=fcitx
+XMODIFIERS=@im=fcitx</pre>
+                    <p class="text-[11px] text-slate-400">Wayland / GNOME đời mới có thể cần cấu hình khác; sau khi đổi biến môi trường hãy đăng xuất rồi đăng nhập lại.</p>
+                    <button type="button" class="rescue-copy text-xs px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200" data-copy="GTK_IM_MODULE=fcitx\nQT_IM_MODULE=fcitx\nXMODIFIERS=@im=fcitx">Copy biến môi trường</button>
+                </article>
+                <article class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-hard-drive text-emerald-400"></i><h3 class="font-bold text-white">Giải phóng dung lượng ổ cứng</h3></div>
+                    <p class="text-xs text-slate-400">Chọn đúng nhánh theo trình quản lý gói đang dùng. Các lệnh dọn cache sẽ xóa file tải về / log cũ, không phải tài liệu cá nhân.</p>
+                    <pre class="whitespace-pre-wrap rounded-xl bg-slate-950 border border-slate-800 p-3 text-[11px] leading-relaxed text-emerald-300"># Debian / Ubuntu
+sudo apt clean
+sudo apt autoremove
+
+# Arch Linux (xem kỹ trước khi xác nhận)
+sudo pacman -Sc
+
+# Flatpak / systemd journal
+flatpak uninstall --unused
+sudo journalctl --vacuum-time=14d</pre>
+                    <div class="text-[11px] text-amber-300">Không dùng các lệnh xóa bừa trong /usr, /var hoặc thư mục hệ thống. Kiểm tra dung lượng trước/sau bằng <code>df -h</code>.</div>
+                    <button type="button" class="rescue-copy text-xs px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200" data-copy="df -h">Copy lệnh kiểm tra dung lượng</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6B. RICE & DOTFILES SHOWCASE -->
+    <section id="rice" class="py-16 lg:py-24 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10"><span class="text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">Desktop Ricing &amp; Dotfiles</span><h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Kho Tàng Rice &amp; Công Thức Tùy Biến</h2><p class="text-slate-400 mt-2">Một vài công thức phối giao diện để bạn bắt đầu. Từng thành phần có thể thay thế độc lập, không cần cài cả bộ cùng lúc.</p></div>
+            <div id="rice-grid" class="grid md:grid-cols-2 xl:grid-cols-4 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- 6. DUAL-BOOT & INSTALLATION GUIDE -->
+    <section id="guide" class="py-16 lg:py-24 bg-slate-900/40 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/30">Installation Blueprint</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">Hướng Dẫn Cài Đặt & Dual-Boot An Toàn</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl mx-auto">Quy trình 4 bước chuẩn kỹ thuật giúp bạn cài đặt Linux song song với Windows 10/11 mà không lo mất dữ liệu.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="text-5xl font-black font-mono text-slate-800/60 absolute -right-2 -top-2 select-none">01</div>
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+                        <i class="fa-brands fa-usb text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Tạo USB Boot Đa Năng</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                        Tải file <code class="text-emerald-400">.iso</code> từ trang chủ Distro. Khuyên dùng <strong>Ventoy</strong> (chỉ cần chép file ISO vào USB là boot được nhiều Distro) hoặc <strong>Rufus</strong> (chọn chuẩn phân vùng GPT cho máy UEFI).
+                    </p>
+                    <span class="inline-block text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded">Khuyên dùng: Ventoy 1.0.99+</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="text-5xl font-black font-mono text-slate-800/60 absolute -right-2 -top-2 select-none">02</div>
+                    <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-hard-drive text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Chia Phân Vùng Ổ Đĩa</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                        Trên Windows, mở <strong>Disk Management</strong>, chuột phải vào ổ D/C chọn <em>Shrink Volume</em> để cắt ra khoảng <strong>50GB - 100GB</strong> dung lượng trống (Unallocated) dành riêng cho Linux.
+                    </p>
+                    <span class="inline-block text-xs font-mono text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded">Tối thiểu: 40GB Unallocated</span>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="text-5xl font-black font-mono text-slate-800/60 absolute -right-2 -top-2 select-none">03</div>
+                    <div class="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Cấu Hình BIOS & Secure Boot</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                        Khởi động lại máy, nhấn <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-xs">F2/F12/Del</kbd> vào BIOS. Chuyển SATA Mode sang <strong>AHCI</strong> (tránh RST/RAID). Tắt <strong>Fast Startup</strong> trong Windows và tạm tắt <strong>Secure Boot</strong> nếu dùng driver NVIDIA ngoài.
+                    </p>
+                    <span class="inline-block text-xs font-mono text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded">UEFI Mode + AHCI</span>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="text-5xl font-black font-mono text-slate-800/60 absolute -right-2 -top-2 select-none">04</div>
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-sitemap text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Mount Point Chuẩn Xác</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                        Trong trình cài đặt, chọn <em>Install alongside Windows</em> hoặc chia tay (Manual):<br>
+                        • <code class="text-sky-400">/boot/efi</code>: 512MB (FAT32 - hoặc dùng chung EFI Windows)<br>
+                        • <code class="text-emerald-400">/</code> (Root): Toàn bộ dung lượng còn lại (ext4 hoặc btrfs).
+                    </p>
+                    <span class="inline-block text-xs font-mono text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded">GRUB / systemd-boot</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#060910] border-t border-slate-800/80 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <i class="fa-brands fa-linux text-2xl text-emerald-400"></i>
+                <div>
+                    <span class="font-bold text-white">LinuxHub<span class="text-emerald-400">.vn</span></span>
+                    <p class="text-xs text-slate-500">Cộng đồng chia sẻ kiến thức & công cụ mã nguồn mở Việt Nam.</p>
+                </div>
+            </div>
+            <div class="text-xs font-mono text-slate-500 text-center md:text-right">
+                <p>Built with <span class="text-emerald-400">&lt;3</span> for the Open Source Community.</p>
+                <p class="mt-1">Linux® is the registered trademark of Linus Torvalds.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Distro Detail Modal -->
+    <div id="distro-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-[#111827] border border-slate-700 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative animate-fade-in">
+            <button type="button" id="close-distro-modal" aria-label="Đóng cửa sổ" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div id="modal-distro-icon" class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl">
+                    <i class="fa-brands fa-linux"></i>
+                </div>
+                <div>
+                    <span id="modal-distro-level" class="text-xs font-mono text-emerald-400">Người mới</span>
+                    <h3 id="modal-distro-name" class="text-2xl font-bold text-white">Linux Mint</h3>
+                </div>
+            </div>
+            <p id="modal-distro-desc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
+            <div class="grid grid-cols-2 gap-3 mb-5 text-xs font-mono">
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                    <span class="text-slate-500 block mb-1">Nền tảng gốc:</span>
+                    <span id="modal-distro-base" class="text-white font-semibold">Ubuntu / Debian</span>
+                </div>
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                    <span class="text-slate-500 block mb-1">Trình quản lý gói:</span>
+                    <span id="modal-distro-pkg" class="text-emerald-400 font-semibold">apt / flatpak</span>
+                </div>
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 col-span-2">
+                    <span class="text-slate-500 block mb-1">Môi trường Desktop (DE):</span>
+                    <span id="modal-distro-de" class="text-purple-300 font-semibold">Cinnamon / XFCE</span>
+                </div>
+            </div>
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 mb-5">
+                <span class="text-[11px] font-mono text-slate-400 block mb-1">Lệnh cập nhật hệ thống chuẩn:</span>
+                <div class="flex items-center justify-between gap-2">
+                    <code id="modal-distro-cmd" class="text-xs font-mono text-emerald-400">sudo apt update && sudo apt upgrade -y</code>
+                    <button type="button" onclick="copyText(document.getElementById('modal-distro-cmd').innerText)" class="p-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-300 transition">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button type="button" id="modal-go-installer" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                    Chọn Ứng Dụng Cho Hệ Này
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==========================================
+        // 1. DATA: KHO TÀNG DISTRO
+        // ==========================================
+        const distrosData = [
+            // Beginner
+            {
+                name: "Linux Mint",
+                level: "beginner",
+                levelLabel: "Người mới",
+                base: "Ubuntu / Debian",
+                pkg: "apt / flatpak",
+                osKey: "ubuntu",
+                updateCmd: "sudo apt update && sudo apt upgrade -y",
+                de: "Cinnamon / MATE / XFCE",
+                icon: "fa-leaf",
+                color: "emerald",
+                desc: "Lựa chọn số 1 cho người chuyển từ Windows sang. Giao diện quen thuộc, siêu ổn định, tích hợp sẵn bộ codec đa phương tiện và công cụ sao lưu Timeshift."
+            },
+            {
+                name: "Ubuntu LTS",
+                level: "beginner",
+                levelLabel: "Người mới",
+                base: "Debian",
+                pkg: "apt / snap",
+                osKey: "ubuntu",
+                updateCmd: "sudo apt update && sudo apt upgrade -y",
+                de: "GNOME (Tùy biến)",
+                icon: "fa-ubuntu",
+                isBrand: true,
+                color: "orange",
+                desc: "Bản phân phối phổ biến nhất thế giới với cộng đồng hỗ trợ khổng lồ. Hỗ trợ phần cứng tốt, tài liệu phong phú và chuẩn mực cho các máy chủ Cloud."
+            },
+            {
+                name: "Zorin OS",
+                level: "beginner",
+                levelLabel: "Người mới",
+                base: "Ubuntu LTS",
+                pkg: "apt / flatpak / snap",
+                osKey: "ubuntu",
+                updateCmd: "sudo apt update && sudo apt upgrade -y",
+                de: "Zorin Desktop (GNOME/XFCE)",
+                icon: "fa-layer-group",
+                color: "sky",
+                desc: "Thiết kế bóng bẩy bậc nhất, cho phép chuyển đổi giao diện giống hệt Windows 11 hoặc macOS chỉ với 1 cú nhấp chuột. Hỗ trợ chạy file .exe mượt mà qua Wine."
+            },
+            {
+                name: "Pop!_OS",
+                level: "beginner",
+                levelLabel: "Người mới",
+                base: "Ubuntu",
+                pkg: "apt / flatpak",
+                osKey: "ubuntu",
+                updateCmd: "sudo apt update && sudo apt full-upgrade -y",
+                de: "COSMIC / GNOME",
+                icon: "fa-rocket",
+                color: "teal",
+                desc: "Phát triển bởi System76, tối ưu xuất sắc cho lập trình viên, AI/ML và Gaming. Có bản ISO tích hợp sẵn driver card đồ họa NVIDIA chuẩn xác."
+            },
+            // Intermediate
+            {
+                name: "Fedora Workstation",
+                level: "intermediate",
+                levelLabel: "Trung cấp",
+                base: "Độc lập (Red Hat)",
+                pkg: "dnf / flatpak",
+                osKey: "fedora",
+                updateCmd: "sudo dnf upgrade --refresh -y",
+                de: "GNOME nguyên bản / KDE",
+                icon: "fa-fedora",
+                isBrand: true,
+                color: "blue",
+                desc: "Tiên phong công nghệ mới (Wayland, PipeWire, Btrfs) nhưng vẫn giữ độ ổn định cao. Được chính cha đẻ Linux Linus Torvalds tin dùng hàng ngày."
+            },
+            {
+                name: "Manjaro",
+                level: "intermediate",
+                levelLabel: "Trung cấp",
+                base: "Arch Linux",
+                pkg: "pacman / pamac / AUR",
+                osKey: "arch",
+                updateCmd: "sudo pacman -Syu",
+                de: "KDE Plasma / GNOME / XFCE",
+                icon: "fa-cubes",
+                color: "emerald",
+                desc: "Mang sức mạnh kho phần mềm AUR khổng lồ của Arch Linux đến gần hơn với người dùng thông qua trình cài đặt đồ họa trực quan và tự động nhận diện driver."
+            },
+            {
+                name: "EndeavourOS",
+                level: "intermediate",
+                levelLabel: "Trung cấp",
+                base: "Arch Linux",
+                pkg: "pacman / yay (AUR)",
+                osKey: "arch",
+                updateCmd: "yay -Syu",
+                de: "KDE / XFCE / i3 / Hyprland",
+                icon: "fa-terminal",
+                color: "purple",
+                desc: "Trải nghiệm gần như thuần Arch Linux nhất nhưng bỏ qua bước cài đặt dòng lệnh phức tạp nhờ bộ cài Calamares gọn nhẹ và cộng đồng thân thiện."
+            },
+            // Expert & Specialized
+            {
+                name: "Arch Linux",
+                level: "expert",
+                levelLabel: "Chuyên gia",
+                base: "Độc lập (Rolling)",
+                pkg: "pacman / AUR",
+                osKey: "arch",
+                updateCmd: "sudo pacman -Syu",
+                de: "Tự chọn (KDE, Hyprland, Sway...)",
+                icon: "fa-mountain",
+                color: "sky",
+                desc: "Triết lý KISS (Keep It Simple, Stupid). Bạn tự tay xây dựng hệ điều hành từ con số 0 qua dòng lệnh. Cập nhật liên tục (Rolling Release) và sở hữu Arch Wiki huyền thoại."
+            },
+            {
+                name: "CachyOS",
+                level: "expert",
+                levelLabel: "Chuyên gia",
+                base: "Arch Linux",
+                pkg: "pacman / paru",
+                osKey: "arch",
+                updateCmd: "sudo pacman -Syu",
+                de: "KDE Plasma / Hyprland / GNOME",
+                icon: "fa-bolt",
+                color: "teal",
+                desc: "Distro hiệu năng cực đỉnh dựa trên Arch. Biên dịch toàn bộ gói phần mềm tối ưu riêng cho tập lệnh CPU hiện đại (x86-64-v3/v4) cùng nhân BORE scheduler siêu mượt."
+            },
+            {
+                name: "Debian",
+                level: "expert",
+                levelLabel: "Chuyên gia",
+                base: "Độc lập (Gốc)",
+                pkg: "apt / dpkg",
+                osKey: "ubuntu",
+                updateCmd: "sudo apt update && sudo apt full-upgrade -y",
+                de: "GNOME / KDE / XFCE / CLI",
+                icon: "fa-debian",
+                isBrand: true,
+                color: "rose",
+                desc: "Tượng đài bất tử của sự ổn định ('Rock Solid'). Là nền tảng sinh ra Ubuntu, Mint, Kali. Lựa chọn hàng đầu cho máy chủ sản xuất (Production Server)."
+            },
+            {
+                name: "Kali Linux",
+                level: "expert",
+                levelLabel: "Chuyên biệt",
+                base: "Debian Testing",
+                pkg: "apt",
+                osKey: "ubuntu",
+                updateCmd: "sudo apt update && sudo apt full-upgrade -y",
+                de: "XFCE / KDE",
+                icon: "fa-user-secret",
+                color: "indigo",
+                desc: "Hệ điều hành chuyên dụng cho Kiểm thử xâm nhập (Pentest), Bảo mật mạng và Điều tra số (Forensics) với hơn 600 công cụ tích hợp sẵn (Nmap, Metasploit, Wireshark)."
+            },
+            {
+                name: "NixOS",
+                level: "expert",
+                levelLabel: "Chuyên gia",
+                base: "Độc lập (Declarative)",
+                pkg: "nix-env / Flakes",
+                osKey: "flatpak",
+                updateCmd: "sudo nixos-rebuild switch --upgrade",
+                de: "Tùy biến qua cấu hình",
+                icon: "fa-snowflake",
+                color: "cyan",
+                desc: "Hệ điều hành khai báo (Declarative). Toàn bộ hệ thống, gói phần mềm và cấu hình được quản lý bằng 1 file text duy nhất, cho phép rollback tức thì nếu lỗi."
+            }
+        ];
+
+        // Distro Modal Logic
+        const distroModal = document.getElementById('distro-modal');
+        let currentModalOsKey = 'ubuntu';
+
+        function openDistroModal(d) {
+            const iconPrefix = d.isBrand ? 'fa-brands' : 'fa-solid';
+            document.getElementById('modal-distro-icon').innerHTML = `<i class="${iconPrefix} ${d.icon}"></i>`;
+            document.getElementById('modal-distro-level').innerText = d.levelLabel;
+            document.getElementById('modal-distro-name').innerText = d.name;
+            document.getElementById('modal-distro-desc').innerText = d.desc;
+            document.getElementById('modal-distro-base').innerText = d.base;
+            document.getElementById('modal-distro-pkg').innerText = d.pkg;
+            document.getElementById('modal-distro-de').innerText = d.de;
+            document.getElementById('modal-distro-cmd').innerText = d.updateCmd;
+            currentModalOsKey = d.osKey;
+
+            distroModal.classList.remove('hidden');
+            distroModal.classList.add('flex');
+        }
+
+        document.getElementById('close-distro-modal').addEventListener('click', () => {
+            distroModal.classList.add('hidden');
+            distroModal.classList.remove('flex');
+        });
+
+        distroModal.addEventListener('click', (e) => {
+            if (e.target === distroModal) {
+                distroModal.classList.add('hidden');
+                distroModal.classList.remove('flex');
+            }
+        });
+
+        document.getElementById('modal-go-installer').addEventListener('click', () => {
+            distroModal.classList.add('hidden');
+            distroModal.classList.remove('flex');
+            selectOS(currentModalOsKey);
+            document.getElementById('installer').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Render Distros Function
+        function renderDistros(filter = 'all') {
+            const grid = document.getElementById('distro-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' ? distrosData : distrosData.filter(d => d.level === filter);
+
+            filtered.forEach(d => {
+                const badgeColors = {
+                    beginner: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+                    intermediate: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+                    expert: 'bg-orange-500/15 text-orange-400 border-orange-500/30'
+                };
+                const iconPrefix = d.isBrand ? 'fa-brands' : 'fa-solid';
+
+                const card = document.createElement('div');
+                card.className = "bg-[#111827] border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-5 flex flex-col justify-between transition duration-300 hover:-translate-y-1 shadow-lg cursor-pointer group";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700 group-hover:border-emerald-500/40 flex items-center justify-center text-emerald-400 text-xl transition">
+                                <i class="${iconPrefix} ${d.icon}"></i>
+                            </div>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-full border ${badgeColors[d.level]}">${d.levelLabel}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition mb-1.5">${d.name}</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4 line-clamp-3">${d.desc}</p>
+                    </div>
+                    <div class="space-y-2 pt-3 border-t border-slate-800/80 text-xs font-mono">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Nền tảng:</span>
+                            <span class="text-slate-300">${d.base}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Gói cài đặt:</span>
+                            <span class="text-emerald-400">${d.pkg}</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-1 text-emerald-400/80 group-hover:text-emerald-400">
+                            <span>Xem chi tiết</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openDistroModal(d));
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Button Listeners
+        document.querySelectorAll('.distro-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.distro-filter').forEach(b => {
+                    b.classList.remove('active', 'bg-emerald-500', 'text-slate-950');
+                    b.classList.add('text-slate-300');
+                });
+                btn.classList.add('active', 'bg-emerald-500', 'text-slate-950');
+                btn.classList.remove('text-slate-300');
+                renderDistros(btn.dataset.filter);
+            });
+        });
+
+        // ==========================================
+        // 3. MULTI-DISTRO APP INSTALLER (22 APPS)
+        // ==========================================
+        const appsCatalog = [
+            // --- TRÌNH DUYỆT & MẠNG XÃ HỘI (browser) ---
+            {
+                id: 'chrome',
+                name: 'Google Chrome',
+                subtitle: 'Trình duyệt phổ biến',
+                cat: 'browser',
+                icon: 'fa-brands fa-chrome',
+                default: true,
+                pkg: {
+                    ubuntu: '__CUSTOM_CHROME_APT__',
+                    arch: 'google-chrome',
+                    fedora: '__CUSTOM_CHROME_DNF__',
+                    flatpak: 'com.google.Chrome',
+                    snap: null
+                }
+            },
+            {
+                id: 'zalux',
+                name: 'Zalux (Zalo Linux)',
+                subtitle: 'Nhắn tin Zalo tối ưu Linux',
+                cat: 'browser',
+                icon: 'fa-solid fa-comments',
+                default: false,
+                pkg: {
+                    ubuntu: '__CUSTOM_ZALUX_DEB__',
+                    arch: 'zalux-bin',
+                    fedora: '__CUSTOM_ZALUX_APPIMAGE__',
+                    flatpak: 'io.github.zalux.Zalux',
+                    snap: 'zalux'
+                }
+            },
+            {
+                id: 'brave',
+                name: 'Brave Browser',
+                subtitle: 'Chặn quảng cáo tích hợp',
+                cat: 'browser',
+                icon: 'fa-solid fa-shield-cat',
+                default: false,
+                pkg: {
+                    ubuntu: '__CUSTOM_BRAVE_APT__',
+                    arch: 'brave-bin',
+                    fedora: '__CUSTOM_BRAVE_DNF__',
+                    flatpak: 'com.brave.Browser',
+                    snap: 'brave'
+                }
+            },
+            {
+                id: 'firefox',
+                name: 'Mozilla Firefox',
+                subtitle: 'Trình duyệt mã nguồn mở',
+                cat: 'browser',
+                icon: 'fa-brands fa-firefox-browser',
+                default: false,
+                pkg: {
+                    ubuntu: 'firefox',
+                    arch: 'firefox',
+                    fedora: 'firefox',
+                    flatpak: 'org.mozilla.firefox',
+                    snap: 'firefox'
+                }
+            },
+            {
+                id: 'discord',
+                name: 'Discord',
+                subtitle: 'Chat & Voice cộng đồng',
+                cat: 'browser',
+                icon: 'fa-brands fa-discord',
+                default: false,
+                pkg: {
+                    ubuntu: '__CUSTOM_DISCORD_DEB__',
+                    arch: 'discord',
+                    fedora: 'discord',
+                    flatpak: 'com.discordapp.Discord',
+                    snap: 'discord'
+                }
+            },
+            {
+                id: 'telegram',
+                name: 'Telegram Desktop',
+                subtitle: 'Nhắn tin đám mây siêu nhẹ',
+                cat: 'browser',
+                icon: 'fa-brands fa-telegram',
+                default: false,
+                pkg: {
+                    ubuntu: 'telegram-desktop',
+                    arch: 'telegram-desktop',
+                    fedora: 'telegram-desktop',
+                    flatpak: 'org.telegram.desktop',
+                    snap: 'telegram-desktop'
+                }
+            },
+
+            // --- LẬP TRÌNH & DEVOPS (dev) ---
+            {
+                id: 'git',
+                name: 'Git',
+                subtitle: 'Clone project & quản lý code',
+                cat: 'dev',
+                icon: 'fa-brands fa-git-alt',
+                default: true,
+                pkg: {
+                    ubuntu: 'git',
+                    arch: 'git',
+                    fedora: 'git',
+                    flatpak: null,
+                    snap: null
+                }
+            },
+            {
+                id: 'vscode',
+                name: 'Visual Studio Code',
+                subtitle: 'Code Editor quốc dân',
+                cat: 'dev',
+                icon: 'fa-solid fa-laptop-code',
+                default: true,
+                pkg: {
+                    ubuntu: '__CUSTOM_VSCODE_APT__',
+                    arch: 'visual-studio-code-bin',
+                    fedora: '__CUSTOM_VSCODE_DNF__',
+                    flatpak: 'com.visualstudio.code',
+                    snap: 'code --classic'
+                }
+            },
+            {
+                id: 'docker',
+                name: 'Docker & Compose',
+                subtitle: 'Chạy Container & DevOps',
+                cat: 'dev',
+                icon: 'fa-brands fa-docker',
+                default: false,
+                pkg: {
+                    ubuntu: 'docker.io docker-compose-v2',
+                    arch: 'docker docker-compose',
+                    fedora: 'docker docker-compose',
+                    flatpak: null,
+                    snap: 'docker'
+                }
+            },
+            {
+                id: 'neovim',
+                name: 'Neovim & cURL',
+                subtitle: 'Terminal Editor & CLI tools',
+                cat: 'dev',
+                icon: 'fa-solid fa-terminal',
+                default: false,
+                pkg: {
+                    ubuntu: 'neovim curl wget',
+                    arch: 'neovim curl wget',
+                    fedora: 'neovim curl wget',
+                    flatpak: 'io.neovim.nvim',
+                    snap: 'nvim --classic'
+                }
+            },
+            {
+                id: 'nodejs',
+                name: 'Node.js & npm',
+                subtitle: 'JavaScript / TypeScript Runtime',
+                cat: 'dev',
+                icon: 'fa-brands fa-node-js',
+                default: false,
+                pkg: {
+                    ubuntu: 'nodejs npm',
+                    arch: 'nodejs npm',
+                    fedora: 'nodejs npm',
+                    flatpak: null,
+                    snap: 'node --classic'
+                }
+            },
+            {
+                id: 'python',
+                name: 'Python 3 & pip',
+                subtitle: 'AI, Data & Automation',
+                cat: 'dev',
+                icon: 'fa-brands fa-python',
+                default: false,
+                pkg: {
+                    ubuntu: 'python3 python3-pip python3-venv',
+                    arch: 'python python-pip',
+                    fedora: 'python3 python3-pip',
+                    flatpak: null,
+                    snap: null
+                }
+            },
+            {
+                id: 'postman',
+                name: 'Postman',
+                subtitle: 'Kiểm thử REST/GraphQL API',
+                cat: 'dev',
+                icon: 'fa-solid fa-paper-plane',
+                default: false,
+                pkg: {
+                    ubuntu: null,
+                    arch: 'postman-bin',
+                    fedora: null,
+                    flatpak: 'com.getpostman.Postman',
+                    snap: 'postman'
+                }
+            },
+            {
+                id: 'filezilla',
+                name: 'FileZilla',
+                subtitle: 'Quản lý FTP / SFTP Server',
+                cat: 'dev',
+                icon: 'fa-solid fa-server',
+                default: false,
+                pkg: {
+                    ubuntu: 'filezilla',
+                    arch: 'filezilla',
+                    fedora: 'filezilla',
+                    flatpak: 'org.filezillaproject.Filezilla',
+                    snap: null
+                }
+            },
+
+            // --- VĂN PHÒNG & ĐỒ HỌA (office) ---
+            {
+                id: 'libreoffice',
+                name: 'LibreOffice',
+                subtitle: 'Bộ công cụ Word, Excel, PPT',
+                cat: 'office',
+                icon: 'fa-solid fa-file-word',
+                default: false,
+                pkg: {
+                    ubuntu: 'libreoffice',
+                    arch: 'libreoffice-fresh',
+                    fedora: 'libreoffice',
+                    flatpak: 'org.libreoffice.LibreOffice',
+                    snap: 'libreoffice'
+                }
+            },
+            {
+                id: 'onlyoffice',
+                name: 'ONLYOFFICE Desktop Editors',
+                subtitle: 'Bộ văn phòng tương thích DOCX / XLSX / PPTX',
+                cat: 'office',
+                icon: 'fa-solid fa-file-lines',
+                default: false,
+                pkg: {
+                    ubuntu: null,
+                    arch: 'onlyoffice-bin',
+                    fedora: null,
+                    flatpak: 'org.onlyoffice.desktopeditors',
+                    snap: 'onlyoffice-desktopeditors'
+                }
+            },
+            {
+                id: 'gimp',
+                name: 'GIMP',
+                subtitle: 'Chỉnh sửa ảnh thay Photoshop',
+                cat: 'office',
+                icon: 'fa-solid fa-paintbrush',
+                default: false,
+                pkg: {
+                    ubuntu: 'gimp',
+                    arch: 'gimp',
+                    fedora: 'gimp',
+                    flatpak: 'org.gimp.GIMP',
+                    snap: 'gimp'
+                }
+            },
+            {
+                id: 'inkscape',
+                name: 'Inkscape',
+                subtitle: 'Thiết kế đồ họa Vector SVG',
+                cat: 'office',
+                icon: 'fa-solid fa-pen-nib',
+                default: false,
+                pkg: {
+                    ubuntu: 'inkscape',
+                    arch: 'inkscape',
+                    fedora: 'inkscape',
+                    flatpak: 'org.inkscape.Inkscape',
+                    snap: 'inkscape'
+                }
+            },
+
+            // --- ĐA PHƯƠNG TIỆN & TIỆN ÍCH (media) ---
+            {
+                id: 'vlc',
+                name: 'VLC Media Player',
+                subtitle: 'Phát mọi định dạng Video/Audio',
+                cat: 'media',
+                icon: 'fa-solid fa-film',
+                default: false,
+                pkg: {
+                    ubuntu: 'vlc',
+                    arch: 'vlc',
+                    fedora: 'vlc',
+                    flatpak: 'org.videolan.VLC',
+                    snap: 'vlc'
+                }
+            },
+            {
+                id: 'obs',
+                name: 'OBS Studio',
+                subtitle: 'Quay màn hình & Livestream',
+                cat: 'media',
+                icon: 'fa-solid fa-video',
+                default: false,
+                pkg: {
+                    ubuntu: 'obs-studio',
+                    arch: 'obs-studio',
+                    fedora: 'obs-studio',
+                    flatpak: 'com.obsproject.Studio',
+                    snap: 'obs-studio'
+                }
+            },
+            {
+                id: 'steam',
+                name: 'Steam Gaming',
+                subtitle: 'Chơi game Windows qua Proton',
+                cat: 'media',
+                icon: 'fa-brands fa-steam',
+                default: false,
+                pkg: {
+                    ubuntu: 'steam',
+                    arch: 'steam',
+                    fedora: 'steam',
+                    flatpak: 'com.valvesoftware.Steam',
+                    snap: 'steam'
+                }
+            },
+            {
+                id: 'flameshot',
+                name: 'Flameshot',
+                subtitle: 'Chụp & ghi chú màn hình nhanh',
+                cat: 'media',
+                icon: 'fa-solid fa-camera',
+                default: false,
+                pkg: {
+                    ubuntu: 'flameshot',
+                    arch: 'flameshot',
+                    fedora: 'flameshot',
+                    flatpak: 'org.flameshot.Flameshot',
+                    snap: 'flameshot'
+                }
+            },
+            {
+                id: 'timeshift',
+                name: 'Timeshift & GParted',
+                subtitle: 'Sao lưu hệ thống & phân vùng',
+                cat: 'media',
+                icon: 'fa-solid fa-clock-rotate-left',
+                default: false,
+                pkg: {
+                    ubuntu: 'timeshift gparted',
+                    arch: 'timeshift gparted',
+                    fedora: 'timeshift gparted',
+                    flatpak: null,
+                    snap: null
+                }
+            }
+        ];
+
+        let currentOS = 'ubuntu';
+        let currentAppCat = 'all';
+        let selectedApps = new Set(appsCatalog.filter(a => a.default).map(a => a.id));
+
+        function renderAppsGrid() {
+            const container = document.getElementById('apps-grid');
+            container.innerHTML = '';
+
+            const filteredApps = currentAppCat === 'all'
+                ? appsCatalog
+                : appsCatalog.filter(a => a.cat === currentAppCat);
+
+            filteredApps.forEach(app => {
+                const isSelected = selectedApps.has(app.id);
+                const isAvailable = app.pkg[currentOS] !== null;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = !isAvailable;
+                btn.className = `p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition ${
+                    !isAvailable 
+                        ? 'border-slate-800 bg-slate-900/30 opacity-40 cursor-not-allowed' 
+                        : isSelected 
+                            ? 'border-emerald-500 bg-emerald-500/15 text-white shadow-md shadow-emerald-500/5' 
+                            : 'border-slate-700/80 bg-slate-800/40 text-slate-300 hover:border-slate-600'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <div class="w-8 h-8 rounded-lg bg-slate-900/80 border border-slate-700/70 flex items-center justify-center shrink-0">
+                            <i class="${app.icon} ${isSelected ? 'text-emerald-400' : 'text-slate-400'} text-sm"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-xs sm:text-sm font-semibold block truncate">${app.name}</span>
+                            <span class="text-[11px] text-slate-400 block truncate">${!isAvailable ? 'Dùng Flatpak/Snap' : app.subtitle}</span>
+                        </div>
+                    </div>
+                    <div class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${isSelected ? 'bg-emerald-500 text-slate-950' : 'border border-slate-600'}">
+                        ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                    </div>
+                `;
+
+                if (isAvailable) {
+                    btn.addEventListener('click', () => {
+                        if (selectedApps.has(app.id)) {
+                            selectedApps.delete(app.id);
+                        } else {
+                            selectedApps.add(app.id);
+                        }
+                        renderAppsGrid();
+                        updateInstallerCommand();
+                    });
+                }
+
+                container.appendChild(btn);
+            });
+        }
+
+        function updateInstallerCommand() {
+            const cmdEl = document.getElementById('generated-command');
+            const countEl = document.getElementById('selected-count');
+            const noteEl = document.getElementById('os-note');
+
+            const validPkgs = [];
+            selectedApps.forEach(id => {
+                const app = appsCatalog.find(a => a.id === id);
+                if (app && app.pkg[currentOS]) {
+                    validPkgs.push(app.pkg[currentOS]);
+                }
+            });
+
+            countEl.innerText = `${validPkgs.length} ứng dụng`;
+
+            if (validPkgs.length === 0) {
+                cmdEl.innerText = "# Vui lòng chọn ít nhất 1 ứng dụng ở danh sách bên trái...";
+                return;
+            }
+
+            const standardPkgs = validPkgs.filter(p => !p.startsWith('__CUSTOM_'));
+            const customTokens = validPkgs.filter(p => p.startsWith('__CUSTOM_'));
+            const scriptLines = [];
+            let noteText = "";
+
+            switch (currentOS) {
+                case 'ubuntu':
+                    scriptLines.push("# 1. Cập nhật hệ thống & cài các gói chuẩn từ kho APT");
+                    if (standardPkgs.length > 0) {
+                        scriptLines.push(`sudo apt update && sudo apt install -y wget gpg ${standardPkgs.join(' ')}`);
+                    } else {
+                        scriptLines.push("sudo apt update && sudo apt install -y wget gpg");
+                    }
+
+                    if (customTokens.includes('__CUSTOM_CHROME_APT__')) {
+                        scriptLines.push("\n# Cài đặt Google Chrome (.deb chính thức)");
+                        scriptLines.push("wget -qO /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && sudo apt install -y /tmp/chrome.deb && rm /tmp/chrome.deb");
+                    }
+                    if (customTokens.includes('__CUSTOM_ZALUX_DEB__')) {
+                        scriptLines.push("\n# Cài đặt Zalux (Zalo Client tối ưu cho Linux)");
+                        scriptLines.push("wget -qO /tmp/zalux.deb https://github.com/zalux-app/zalux/releases/latest/download/zalux_amd64.deb && sudo apt install -y /tmp/zalux.deb && rm /tmp/zalux.deb");
+                    }
+                    if (customTokens.includes('__CUSTOM_VSCODE_APT__')) {
+                        scriptLines.push("\n# Thêm kho Microsoft & cài Visual Studio Code");
+                        scriptLines.push("wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > /tmp/packages.microsoft.gpg && sudo install -D -o root -g root -m 644 /tmp/packages.microsoft.gpg /etc/apt/keyrings/packages.microsoft.gpg && echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main' | sudo tee /etc/apt/sources.list.d/vscode.list && sudo apt update && sudo apt install -y code");
+                    }
+                    if (customTokens.includes('__CUSTOM_BRAVE_APT__')) {
+                        scriptLines.push("\n# Thêm kho & cài Brave Browser");
+                        scriptLines.push("sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg && echo 'deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main' | sudo tee /etc/apt/sources.list.d/brave-browser-release.list && sudo apt update && sudo apt install -y brave-browser");
+                    }
+                    if (customTokens.includes('__CUSTOM_DISCORD_DEB__')) {
+                        scriptLines.push("\n# Cài đặt Discord (.deb)");
+                        scriptLines.push("wget -qO /tmp/discord.deb 'https://discord.com/api/download?platform=linux&format=deb' && sudo apt install -y /tmp/discord.deb && rm /tmp/discord.deb");
+                    }
+
+                    noteText = "Dành cho Ubuntu, Linux Mint, Pop!_OS, Debian. Các gói độc quyền như Google Chrome, Zalux, VS Code được tự động tải gói .deb hoặc thêm kho ký số chính thức.";
+                    break;
+
+                case 'arch':
+                    scriptLines.push("# Cài đặt đồng bộ qua AUR Helper (yay hoặc paru)");
+                    scriptLines.push(`yay -Syu --needed ${standardPkgs.join(' ')}`);
+                    noteText = "Trên Arch Linux / CachyOS / Manjaro, tất cả phần mềm như google-chrome, zalux-bin, visual-studio-code-bin đều có sẵn trên AUR. Nếu chưa có yay, hãy cài yay trước hoặc dùng 'sudo pacman -S' cho các gói chuẩn.";
+                    break;
+
+                case 'fedora':
+                    if (standardPkgs.length > 0) {
+                        scriptLines.push("# 1. Cài đặt các gói chuẩn qua DNF");
+                        scriptLines.push(`sudo dnf install -y ${standardPkgs.join(' ')}`);
+                    }
+                    if (customTokens.includes('__CUSTOM_CHROME_DNF__')) {
+                        scriptLines.push("\n# Kích hoạt kho Google Chrome & cài đặt");
+                        scriptLines.push("sudo dnf install -y fedora-workstation-repositories && sudo dnf config-manager setopt google-chrome.enabled=1 && sudo dnf install -y google-chrome-stable");
+                    }
+                    if (customTokens.includes('__CUSTOM_ZALUX_APPIMAGE__')) {
+                        scriptLines.push("\n# Tải & cấp quyền chạy Zalux AppImage");
+                        scriptLines.push("mkdir -p ~/Applications && wget -qO ~/Applications/Zalux.AppImage https://github.com/zalux-app/zalux/releases/latest/download/Zalux-x86_64.AppImage && chmod +x ~/Applications/Zalux.AppImage");
+                    }
+                    if (customTokens.includes('__CUSTOM_VSCODE_DNF__')) {
+                        scriptLines.push("\n# Thêm kho Microsoft & cài VS Code");
+                        scriptLines.push("sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc && echo -e '[code]\\nname=Visual Studio Code\\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\\nenabled=1\\ngpgcheck=1\\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc' | sudo tee /etc/yum.repos.d/vscode.repo && sudo dnf install -y code");
+                    }
+                    if (customTokens.includes('__CUSTOM_BRAVE_DNF__')) {
+                        scriptLines.push("\n# Thêm kho & cài Brave Browser");
+                        scriptLines.push("sudo dnf install -y dnf-plugins-core && sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo && sudo dnf install -y brave-browser");
+                    }
+                    noteText = "Dành cho Fedora Workstation. Với Steam hoặc VLC, hãy bật thêm kho RPM Fusion (Free & Nonfree) nếu DNF báo không tìm thấy gói.";
+                    break;
+
+                case 'flatpak':
+                    scriptLines.push("# Đảm bảo đã thêm kho Flathub & tiến hành cài đặt");
+                    scriptLines.push("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo");
+                    scriptLines.push(`flatpak install flathub -y ${standardPkgs.join(' ')}`);
+                    noteText = "Flatpak hoạt động đồng nhất trên mọi bản phân phối Linux trong môi trường Sandbox an toàn. Lưu ý: Các công cụ CLI như git, docker, python nên cài qua trình quản lý gói gốc của hệ điều hành.";
+                    break;
+
+                case 'snap':
+                    scriptLines.push("# Cài đặt qua Snapcraft (tích hợp sẵn trên Ubuntu)");
+                    standardPkgs.forEach(p => {
+                        scriptLines.push(`sudo snap install ${p}`);
+                    });
+                    noteText = "Snap tự động cập nhật ngầm. Một số ứng dụng lập trình (VS Code, Node, Neovim) yêu cầu cờ --classic để truy cập hệ thống tệp.";
+                    break;
+            }
+
+            cmdEl.innerText = scriptLines.join('\n');
+            noteEl.querySelector('span').innerText = noteText;
+        }
+
+        function selectOS(osKey) {
+            currentOS = osKey;
+            document.querySelectorAll('.os-btn').forEach(btn => {
+                if (btn.dataset.os === osKey) {
+                    btn.classList.add('active', 'border-emerald-500', 'bg-emerald-500/10');
+                    btn.classList.remove('border-slate-700', 'bg-slate-800/50');
+                } else {
+                    btn.classList.remove('active', 'border-emerald-500', 'bg-emerald-500/10');
+                    btn.classList.add('border-slate-700', 'bg-slate-800/50');
+                }
+            });
+            renderAppsGrid();
+            updateInstallerCommand();
+        }
+
+        document.querySelectorAll('.os-btn').forEach(btn => {
+            btn.addEventListener('click', () => selectOS(btn.dataset.os));
+        });
+
+        // App Category Tabs Event Listeners
+        document.querySelectorAll('.app-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.app-cat-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-emerald-500', 'text-slate-950');
+                    b.classList.add('bg-slate-800/80', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-emerald-500', 'text-slate-950');
+                btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+                currentAppCat = btn.dataset.appcat;
+                renderAppsGrid();
+            });
+        });
+
+        document.getElementById('btn-select-starter').addEventListener('click', () => {
+            ['chrome', 'zalux', 'git', 'libreoffice', 'vlc', 'flameshot'].forEach(id => selectedApps.add(id));
+            renderAppsGrid();
+            updateInstallerCommand();
+            showToast('Đã chọn gói Combo Người Mới (Chrome, Zalux, Git, Office, VLC)!');
+        });
+
+        document.getElementById('btn-select-dev').addEventListener('click', () => {
+            ['chrome', 'git', 'vscode', 'docker', 'neovim', 'nodejs', 'python'].forEach(id => selectedApps.add(id));
+            renderAppsGrid();
+            updateInstallerCommand();
+            showToast('Đã chọn gói Combo Lập Trình Viên (Git, VS Code, Docker, Node, Python)!');
+        });
+
+        document.getElementById('btn-clear-apps').addEventListener('click', () => {
+            selectedApps.clear();
+            renderAppsGrid();
+            updateInstallerCommand();
+        });
+
+        document.getElementById('btn-copy-installer').addEventListener('click', () => {
+            const text = document.getElementById('generated-command').innerText;
+            copyText(text);
+        });
+
+        // ==========================================
+        // 4. LINUX COMMANDS CHEATSHEET
+        // ==========================================
+        const commandsData = [
+            { cmd: "git clone https://github.com/user/project.git", cat: "files", desc: "Tải toàn bộ mã nguồn một dự án (Repository) từ GitHub/GitLab về máy tính của bạn." },
+            { cmd: "ls -la", cat: "files", desc: "Liệt kê toàn bộ file và thư mục (bao gồm file ẩn) kèm quyền hạn, dung lượng chi tiết." },
+            { cmd: "cp -rv nguon/ dich/", cat: "files", desc: "Sao chép đệ quy toàn bộ thư mục và hiển thị tiến trình từng file." },
+            { cmd: "rm -rf ten_thu_muc/", cat: "files", desc: "Xóa vĩnh viễn thư mục và toàn bộ nội dung bên trong (cẩn trọng khi dùng với sudo)." },
+            { cmd: "tar -xzvf archive.tar.gz", cat: "files", desc: "Giải nén tệp tin nén định dạng .tar.gz phổ biến trên Linux." },
+            { cmd: "find . -name '*.log' -size +50M", cat: "files", desc: "Tìm kiếm tất cả file .log có dung lượng lớn hơn 50MB trong thư mục hiện tại." },
+            { cmd: "chmod +x script.sh", cat: "perm", desc: "Cấp quyền thực thi (Execute) cho file script hoặc file .AppImage để chạy trực tiếp." },
+            { cmd: "chmod -R 755 /var/www/html", cat: "perm", desc: "Phân quyền đọc/ghi/chạy cho chủ sở hữu (7) và chỉ đọc/chạy cho người khác (5)." },
+            { cmd: "sudo chown -R $USER:$USER thu_muc/", cat: "perm", desc: "Chuyển quyền sở hữu thư mục và toàn bộ file con về cho tài khoản người dùng hiện tại." },
+            { cmd: "systemctl status nginx", cat: "sys", desc: "Kiểm tra trạng thái hoạt động, log lỗi của một dịch vụ hệ thống (systemd)." },
+            { cmd: "sudo systemctl enable --now docker", cat: "sys", desc: "Kích hoạt dịch vụ chạy ngay lập tức và tự động khởi động cùng hệ điều hành." },
+            { cmd: "ps aux | grep python", cat: "sys", desc: "Lọc và hiển thị các tiến trình Python đang chạy ngầm kèm mã PID." },
+            { cmd: "journalctl -p 3 -xb", cat: "sys", desc: "Xem nhật ký các lỗi nghiêm trọng (Priority 3 - Error) kể từ lần khởi động gần nhất." },
+            { cmd: "ss -tulnp", cat: "net", desc: "Hiển thị tất cả các cổng mạng (TCP/UDP) đang mở/lắng nghe và tiến trình chiếm giữ." },
+            { cmd: "ip -br -c a", cat: "net", desc: "Xem nhanh địa chỉ IP của các card mạng với định dạng gọn gàng và có màu sắc." },
+            { cmd: "ssh -i ~/.ssh/id_ed25519 user@192.168.1.10", cat: "net", desc: "Kết nối điều khiển máy chủ từ xa an toàn bằng khóa bảo mật SSH Ed25519." },
+            { cmd: "lsblk -f", cat: "disk", desc: "Liệt kê cấu trúc phân vùng ổ đĩa, định dạng file system (ext4, btrfs, ntfs) và UUID." },
+            { cmd: "df -hT", cat: "disk", desc: "Kiểm tra dung lượng trống còn lại của các phân vùng đang gắn kết (Mount) theo đơn vị GB/MB." },
+            { cmd: "sudo btrfs subvolume snapshot / /@snapshot_backup", cat: "disk", desc: "Tạo bản sao lưu tức thì (Snapshot) không tốn dung lượng trên hệ thống tệp Btrfs hiện đại." }
+        ];
+
+        let activeCmdCat = 'all';
+
+        function renderCommands() {
+            const list = document.getElementById('commands-list');
+            const query = document.getElementById('cmd-search').value.toLowerCase().trim();
+            list.innerHTML = '';
+
+            const filtered = commandsData.filter(item => {
+                const matchCat = activeCmdCat === 'all' || item.cat === activeCmdCat;
+                const matchQuery = item.cmd.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="col-span-2 text-center py-10 text-slate-500 font-mono text-sm">Không tìm thấy lệnh phù hợp với từ khóa "${query}".</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const el = document.createElement('div');
+                el.className = "bg-[#111827] border border-slate-800 hover:border-slate-700 rounded-xl p-4 flex items-center justify-between gap-4 transition group";
+                el.innerHTML = `
+                    <div class="space-y-1.5 overflow-hidden">
+                        <code class="text-xs sm:text-sm font-mono text-emerald-400 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 inline-block max-w-full overflow-x-auto">${item.cmd}</code>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <button type="button" onclick="copyText(\`${item.cmd.replace(/`/g, '\\`')}\`)" class="shrink-0 p-2.5 rounded-xl bg-slate-800/80 text-slate-400 hover:bg-emerald-500 hover:text-slate-950 transition" title="Sao chép lệnh">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                `;
+                list.appendChild(el);
+            });
+        }
+
+        document.querySelectorAll('.cmd-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cmd-cat-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-emerald-500', 'text-slate-950', 'font-bold');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-emerald-500', 'text-slate-950', 'font-bold');
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                activeCmdCat = btn.dataset.cat;
+                renderCommands();
+            });
+        });
+
+        document.getElementById('cmd-search').addEventListener('input', renderCommands);
+
+        // ==========================================
+        // 5. UTILITIES (CLIPBOARD, TOAST, MOBILE MENU)
+        // ==========================================
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép lệnh vào Clipboard!');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, vui lòng bôi đen thủ công.', true);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimeout;
+        function showToast(msg, isWarning = false) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const box = toast.firstElementChild;
+
+            msgEl.innerText = msg;
+            if (isWarning) {
+                box.classList.remove('border-emerald-500/60', 'text-emerald-400');
+                box.classList.add('border-amber-500/60', 'text-amber-400');
+            } else {
+                box.classList.remove('border-amber-500/60', 'text-amber-400');
+                box.classList.add('border-emerald-500/60', 'text-emerald-400');
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Hero Terminal Typing Loop
+        const demoCommands = [
+            "sudo pacman -Syu freedom",
+            "docker compose up -d",
+            "chmod +x deploy_linux.sh",
+            "neofetch --ascii_distro arch"
+        ];
+        let cmdIdx = 0;
+        setInterval(() => {
+            cmdIdx = (cmdIdx + 1) % demoCommands.length;
+            const el = document.getElementById('typing-cmd');
+            if (el) el.innerText = demoCommands[cmdIdx];
+        }, 3500);
+
+        // Initial Render on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDistros('all');
+            renderAppsGrid();
+            updateInstallerCommand();
+            renderCommands();
+        });
+    </script>
+    <script>
+    // LinuxHub VN feature pack: DE/WM, alternatives, chmod, explainer, rescue/rice and setup.sh generator.
+    (() => {
+        'use strict';
+        const $ = (id) => document.getElementById(id);
+        const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        const shellQuote = (value) => "'" + String(value).replace(/'/g, "'\\''") + "'";
+
+        // 1) DE / WM comparison. RAM values are illustrative, not benchmarks.
+        const deRows = [
+            ['GNOME','Desktop Environment','~1.1–1.6 GB','Wayland hỗ trợ trưởng thành','Tốt; tùy driver / phiên bản','Fedora Workstation, Ubuntu, Debian'],
+            ['KDE Plasma','Desktop Environment','~0.7–1.2 GB','Wayland tốt; HDR/VRR tùy cấu hình','Tốt trên driver mới; kiểm tra phiên bản','Fedora KDE, Kubuntu, CachyOS'],
+            ['Cinnamon','Desktop Environment','~0.8–1.1 GB','Wayland còn hạn chế / đang phát triển','Ổn định chủ yếu trên X11','Linux Mint Cinnamon'],
+            ['XFCE','Desktop Environment','~0.4–0.7 GB','Wayland chưa phải trải nghiệm mặc định','Tốt trên X11; nhẹ tài nguyên','Linux Mint XFCE, Xubuntu, Kali XFCE'],
+            ['Hyprland','Dynamic Tiling WM','~0.4–0.8 GB','Wayland native','Cần driver / cấu hình tương thích','Arch, CachyOS, EndeavourOS'],
+            ['i3wm','Tiling WM','~0.2–0.4 GB','Không, chạy trên X11','Thường đơn giản trên X11','Arch, Debian, EndeavourOS'],
+            ['Sway','Tiling WM','~0.2–0.5 GB','Wayland native','NVIDIA proprietary có thể phức tạp','Fedora Sway, Arch, Debian']
+        ];
+        if ($('de-compare-body')) {
+            $('de-compare-body').innerHTML = deRows.map((r) => `<tr class="hover:bg-slate-800/40"><td class="p-4"><b class="text-white">${escapeHTML(r[0])}</b><span class="block text-[10px] text-slate-500 mt-1">${escapeHTML(r[1])}</span></td><td class="p-4 font-mono text-emerald-300">${escapeHTML(r[2])}</td><td class="p-4 text-slate-300">${escapeHTML(r[3])}</td><td class="p-4 text-slate-300">${escapeHTML(r[4])}</td><td class="p-4 text-cyan-300">${escapeHTML(r[5])}</td></tr>`).join('');
+        }
+
+        // 2) Windows -> Linux app finder.
+        const alternatives = [
+            ['IDM','Tải xuống','Persepolis · Motrix · XDM','Wine/Bottles có thể chạy một số bản IDM; tích hợp trình duyệt không đảm bảo.','Các trình tải native thường dễ tích hợp hơn.'],
+            ['UniKey','Bộ gõ','Fcitx5-Bamboo · IBus-Bamboo','Không cần chạy UniKey Windows.','Chọn engine Bamboo trong input method framework.'],
+            ['Photoshop','Ảnh raster','GIMP · Krita · Photopea (web)','Bottles/Wine không bảo đảm các bản Photoshop mới.','Photopea chạy trong trình duyệt; GIMP/Krita là app native.'],
+            ['Illustrator','Đồ họa vector','Inkscape','Wine/Bottles tương thích tùy phiên bản Illustrator.','SVG/PDF/EPS có quy trình thay thế tốt.'],
+            ['Office 365','Văn phòng','ONLYOFFICE · LibreOffice · Microsoft 365 Web','WinApps/remote Windows có thể dùng app Windows trong máy ảo/PC khác.','Tính năng macro, font và layout cần kiểm tra riêng.'],
+            ['Rufus','USB boot','Ventoy · balenaEtcher · GNOME Disks','Rufus qua Wine không phải lựa chọn ưu tiên.','Ventoy phù hợp USB nhiều ISO; Etcher ghi image đơn giản.'],
+            ['WinRAR / 7-Zip','Nén / giải nén','PeaZip · Ark · File Roller · 7-Zip CLI','7-Zip có thể chạy qua Wine nếu cần GUI Windows.','Linux hỗ trợ zip, 7z, tar và nhiều định dạng khác.'],
+            ['Notepad++','Soạn thảo văn bản','Kate · Geany · Mousepad · VS Code','Notepad++ có thể chạy qua Wine.','Kate/Geany nhẹ, phù hợp sửa file cấu hình.'],
+            ['AutoCAD','CAD','FreeCAD · LibreCAD','Wine/Bottles chỉ tương thích với một số phiên bản, không đảm bảo.','Định dạng DWG có thể cần kiểm tra khi trao đổi file.'],
+            ['Microsoft Visio','Sơ đồ','diagrams.net · yEd · LibreOffice Draw','Dùng Visio Web hoặc Windows từ xa nếu bắt buộc.','diagrams.net có bản web và desktop.'],
+            ['Microsoft Teams','Họp trực tuyến','Teams Web · Zoom · Jitsi Meet','Dùng phiên bản web chính thức khi app native không còn phù hợp.','Kiểm tra tính năng chia sẻ màn hình / thông báo.'],
+            ['OneDrive','Đồng bộ đám mây','Insync (thương mại) · rclone · web','Không cần Wine cho phần lớn nhu cầu truy cập file.','rclone là công cụ dòng lệnh, cần cấu hình cẩn thận.']
+        ];
+        function renderAlternatives() {
+            const body = $('alt-table-body');
+            if (!body) return;
+            const q = ($('alt-search')?.value || '').trim().toLowerCase();
+            const rows = alternatives.filter(r => r.join(' ').toLowerCase().includes(q));
+            body.innerHTML = rows.length ? rows.map(r => `<tr class="hover:bg-slate-800/40"><td class="p-4 font-bold text-white">${escapeHTML(r[0])}<span class="block text-[10px] text-slate-500 font-normal mt-1">${escapeHTML(r[1])}</span></td><td class="p-4 text-emerald-300">${escapeHTML(r[2])}</td><td class="p-4 text-slate-300">${escapeHTML(r[3])}</td><td class="p-4 text-xs text-slate-400">${escapeHTML(r[4])}</td></tr>`).join('') : '<tr><td colspan="4" class="p-8 text-center text-slate-500">Không tìm thấy ứng dụng phù hợp.</td></tr>';
+        }
+        $('alt-search')?.addEventListener('input', renderAlternatives);
+        renderAlternatives();
+
+        // 3) chmod calculator.
+        const chmodSets = [
+            ['chmod-ur','chmod-uw','chmod-ux'], ['chmod-gr','chmod-gw','chmod-gx'], ['chmod-or','chmod-ow','chmod-ox']
+        ];
+        function updateChmod() {
+            const bits = chmodSets.map((ids) => (($(ids[0])?.checked ? 4 : 0) + ($(ids[1])?.checked ? 2 : 0) + ($(ids[2])?.checked ? 1 : 0)));
+            const octal = bits.join('');
+            const symbolic = chmodSets.map(ids => `${$(ids[0]).checked ? 'r' : '-'}${$(ids[1]).checked ? 'w' : '-'}${$(ids[2]).checked ? 'x' : '-'}`).join('');
+            const path = ($('chmod-path')?.value || '').trim() || 'ten_file';
+            const recursive = $('chmod-recursive')?.checked;
+            const command = `chmod ${recursive ? '-R ' : ''}${octal} ${shellQuote(path)}`;
+            if ($('chmod-octal')) $('chmod-octal').textContent = octal;
+            if ($('chmod-symbolic')) $('chmod-symbolic').textContent = symbolic;
+            if ($('chmod-command')) $('chmod-command').textContent = command;
+            const warning = $('chmod-warning');
+            if (warning) {
+                warning.textContent = octal === '777' ? 'Cảnh báo: 777 cho phép mọi người đọc, ghi và thực thi. Tránh dùng cho file/thư mục hệ thống hoặc dữ liệu riêng tư.' : recursive ? 'Cẩn trọng: -R áp dụng quyền cho toàn bộ cây thư mục. Kiểm tra chính xác đường dẫn trước khi chạy.' : 'Quyền đã tính xong. Hãy kiểm tra đúng file / thư mục trước khi chạy lệnh.';
+            }
+        }
+        window.setChmodPreset = (owner, group, others) => {
+            const vals = [owner, group, others];
+            chmodSets.forEach((ids, i) => { $(ids[0]).checked = !!(vals[i] & 4); $(ids[1]).checked = !!(vals[i] & 2); $(ids[2]).checked = !!(vals[i] & 1); });
+            updateChmod();
+        };
+        document.querySelectorAll('.chmod-check').forEach(el => el.addEventListener('change', updateChmod));
+        $('chmod-path')?.addEventListener('input', updateChmod);
+        $('chmod-recursive')?.addEventListener('change', updateChmod);
+        $('chmod-copy')?.addEventListener('click', () => window.copyText?.($('chmod-command').textContent));
+        updateChmod();
+
+        // 4) Command explainer. It annotates tokens but never executes user input.
+        const explainPresets = [
+            ['TAR · giải nén','tar -xzvf archive.tar.gz'],
+            ['DD · ghi image (nguy hiểm)','sudo dd if=linux.iso of=/dev/sdX bs=4M status=progress'],
+            ['CHMOD · quyền đệ quy','chmod -R 755 /var/www/html'],
+            ['APT · dọn gói cũ','sudo apt autoremove -y'],
+            ['FIND · tìm file','find . -type f -name "*.log"']
+        ];
+        const flagNotes = {
+            tar: {x:'x: giải nén (extract)',z:'z: xử lý gzip',v:'v: hiển thị tên file đang xử lý',f:'f: tham số kế tiếp là tên archive'},
+            dd: {if:'if=: file / thiết bị đầu vào',of:'of=: file / thiết bị đích sẽ bị ghi đè',bs:'bs=: kích thước mỗi khối đọc/ghi',status:'status=progress: hiển thị tiến độ'},
+            chmod: {R:'R: áp dụng đệ quy cho thư mục và nội dung bên trong'},
+            apt: {autoremove:'autoremove: gỡ các gói phụ thuộc không còn được hệ thống cần',y:'-y: tự trả lời có cho các câu hỏi xác nhận'},
+            find: {type:'-type f: chỉ tìm file thường',name:'-name: lọc theo tên / mẫu glob'}
+        };
+        function tokenize(command) { return command.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\s]+/g) || []; }
+        function commandName(tokens) { return tokens.find(t => !['sudo','env','doas'].includes(t))?.split('/').pop() || ''; }
+        function tokenExplanation(token, idx, tokens, cmd) {
+            if (idx === 0 && token === 'sudo') return 'sudo: chạy lệnh tiếp theo với quyền quản trị (yêu cầu xác thực).';
+            if (token === 'sudo') return 'sudo: chạy lệnh tiếp theo với quyền quản trị.';
+            if (['dd','tar','chmod','apt','find'].includes(token)) return `${token}: chương trình / lệnh chính.`;
+            if (cmd === 'tar' && token.startsWith('-') && token.length > 2) return token.slice(1).split('').map(ch => flagNotes.tar[ch] || `${ch}: cờ của tar`).join('; ');
+            if (cmd === 'dd' && token.includes('=')) { const key = token.split('=')[0]; return flagNotes.dd[key] || `${key}=: tham số dạng khóa=giá trị.`; }
+            if (cmd === 'chmod' && token === '-R') return flagNotes.chmod.R;
+            if (cmd === 'apt' && token === 'autoremove') return flagNotes.apt.autoremove;
+            if (cmd === 'apt' && token === '-y') return flagNotes.apt.y;
+            if (cmd === 'find' && token === '-type') return flagNotes.find.type;
+            if (cmd === 'find' && token === '-name') return flagNotes.find.name;
+            if (cmd === 'dd' && idx > 0 && tokens[idx - 1]?.startsWith('of=')) return 'Thiết bị / file đích. Với /dev/sdX, thao tác ghi có thể ghi đè dữ liệu của ổ được chỉ định.';
+            if (cmd === 'dd' && token.startsWith('/dev/')) return 'Đường dẫn thiết bị khối. Kiểm tra bằng lsblk và xác nhận đúng thiết bị; không chạy lệnh ghi khi chưa chắc chắn.';
+            if (token.startsWith('-')) return 'Tùy chọn / cờ của lệnh. Ý nghĩa cụ thể phụ thuộc chương trình đứng trước.';
+            if (token.includes('*')) return 'Mẫu ký tự đại diện (glob), có thể khớp với nhiều file.';
+            if (idx === 1 && cmd === 'tar') return 'Tập hợp các cờ của tar; thứ tự và ý nghĩa được tách ở phần giải thích.';
+            if (cmd === 'tar' && token.endsWith('.tar.gz')) return 'Tên file archive đầu vào cần giải nén.';
+            if (cmd === 'chmod' && /^[0-7]{3,4}$/.test(token)) return 'Mã quyền dạng bát phân: mỗi chữ số lần lượt là Owner, Group, Others.';
+            return 'Đối số / giá trị được truyền cho lệnh. Xác minh đường dẫn và nội dung trước khi chạy.';
+        }
+        function renderExplainer() {
+            const input = ($('explainer-input')?.value || '').trim();
+            const highlight = $('explainer-highlight');
+            const breakdown = $('explainer-breakdown');
+            const warningBox = $('explainer-warning');
+            if (!input || !highlight || !breakdown) return;
+            const tokens = tokenize(input);
+            const cmd = commandName(tokens);
+            highlight.innerHTML = tokens.map((t, i) => {
+                const color = i === 0 && t === 'sudo' ? 'text-rose-300' : (t.startsWith('-') || t.includes('=') ? 'text-amber-300' : (i === 0 ? 'text-emerald-300' : 'text-cyan-300'));
+                return `<span class="${color} rounded px-0.5" title="${escapeHTML(tokenExplanation(t,i,tokens,cmd))}">${escapeHTML(t)}</span>`;
+            }).join(' ');
+            breakdown.innerHTML = tokens.map((t, i) => `<div class="flex gap-3 p-3 rounded-xl bg-slate-950/70 border border-slate-800"><span class="shrink-0 min-w-7 h-7 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono flex items-center justify-center">${i+1}</span><div class="min-w-0"><code class="text-xs font-mono text-amber-300 break-all">${escapeHTML(t)}</code><p class="text-xs text-slate-400 mt-1">${escapeHTML(tokenExplanation(t,i,tokens,cmd))}</p></div></div>`).join('');
+            const risky = /\bdd\b.*\bof=\/dev\/|\brm\s+-rf\b|\bmkfs(?:\.|\s)|\bwipefs\b|\bfdisk\b|\bparted\b|\bchmod\s+-R\b/i.test(input);
+            if (warningBox) {
+                warningBox.classList.remove('hidden');
+                warningBox.className = risky ? 'rounded-xl p-3 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-200' : 'rounded-xl p-3 text-xs bg-emerald-500/10 border border-emerald-500/20 text-emerald-200';
+                warningBox.textContent = risky ? 'CẢNH BÁO: Lệnh có thể ghi đè thiết bị, xóa dữ liệu hoặc thay đổi quyền trên diện rộng. Công cụ chỉ giải thích, không chạy lệnh. Hãy xác minh đường dẫn / thiết bị và sao lưu trước.' : 'Đã phân tích cú pháp cơ bản. Công cụ không thực thi lệnh và không thể suy ra mọi tác dụng của script / alias / pipe phức tạp.';
+            }
+        }
+        if ($('explainer-presets')) {
+            $('explainer-presets').innerHTML = explainPresets.map((p,i) => `<button type="button" data-explain-index="${i}" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-950 hover:border-cyan-500 text-xs text-slate-300">${escapeHTML(p[0])}</button>`).join('');
+            $('explainer-presets').querySelectorAll('[data-explain-index]').forEach(btn => btn.addEventListener('click', () => { $('explainer-input').value = explainPresets[Number(btn.dataset.explainIndex)][1]; renderExplainer(); }));
+        }
+        $('explainer-run')?.addEventListener('click', renderExplainer);
+        $('explainer-input')?.addEventListener('input', renderExplainer);
+        $('explainer-copy')?.addEventListener('click', () => window.copyText?.($('explainer-input').value));
+        if ($('explainer-input')) $('explainer-input').value = explainPresets[0][1];
+        renderExplainer();
+
+        // 5) Rice / dotfiles cards.
+        const riceCards = [
+            {name:'macOS-like · GNOME',tag:'Dock gọn, thao tác touchpad',parts:['GNOME Shell','Dash to Dock','Blur my Shell','WhiteSur GTK / icon theme','GNOME Terminal + Starship'],note:'Phù hợp người thích bố cục tối giản; extension có thể cần cập nhật theo phiên bản GNOME.'},
+            {name:'Windows-like · KDE',tag:'Taskbar và Start Menu quen thuộc',parts:['KDE Plasma panel','Breeze / Fluent theme','Tela hoặc Papirus icons','Konsole + Starship','KRunner'],note:'KDE có nhiều tùy chọn tích hợp sẵn, không bắt buộc cài thêm dock.'},
+            {name:'Cyberpunk · Hyprland',tag:'Tiling, hiệu ứng và màu neon',parts:['Hyprland','Waybar','Rofi-wayland','Kitty / Alacritty','Catppuccin theme + Starship'],note:'Đòi hỏi tự cấu hình compositor, phím tắt và portal; nên cài trên hệ có thể rollback.'},
+            {name:'Minimal · i3 / Sway',tag:'Ưu tiên bàn phím và ít thành phần',parts:['i3wm (X11) hoặc Sway (Wayland)','Polybar (i3) / Waybar (Sway)','dmenu / wofi','Alacritty','zsh + Starship'],note:'Nhẹ nhưng cần tự thiết lập launcher, notification, lock screen và network applet.'}
+        ];
+        if ($('rice-grid')) $('rice-grid').innerHTML = riceCards.map((c,i) => `<article class="bg-[#111827] border border-slate-800 rounded-2xl p-5 flex flex-col hover:border-emerald-500/40 transition"><div class="flex items-start justify-between gap-3"><span class="text-xs font-mono text-emerald-400">RICE / 0${i+1}</span><i class="fa-solid fa-palette text-slate-500"></i></div><h3 class="text-lg font-bold text-white mt-3">${escapeHTML(c.name)}</h3><p class="text-xs text-slate-400 mt-1">${escapeHTML(c.tag)}</p><ul class="mt-4 space-y-2 text-xs">${c.parts.map(p => `<li class="flex gap-2 text-slate-300"><i class="fa-solid fa-chevron-right text-emerald-400 mt-0.5"></i><span>${escapeHTML(p)}</span></li>`).join('')}</ul><p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-slate-800">${escapeHTML(c.note)}</p></article>`).join('');
+
+        // 6) Rescue copy buttons.
+        document.querySelectorAll('.rescue-copy').forEach(btn => btn.addEventListener('click', () => window.copyText?.((btn.dataset.copy || '').replace(/\\n/g, '\n'))));
+
+        // 7) Setup script builder. It uses the existing app catalog/selection from the original page.
+        function addStep(lines, label, body) { if (body && body.trim()) lines.push({label, body}); }
+        function getSetupTweaks() {
+            return {
+                ime: $('setup-ime')?.value || 'none',
+                fonts: !!$('setup-fonts')?.checked,
+                tlp: !!$('setup-tlp')?.checked,
+                multilib: !!$('setup-multilib')?.checked
+            };
+        }
+        function detectPkgFamilyScript() {
+            return `if command -v apt-get >/dev/null 2>&1; then PM_FAMILY=apt; elif command -v pacman >/dev/null 2>&1; then PM_FAMILY=pacman; elif command -v dnf >/dev/null 2>&1; then PM_FAMILY=dnf; else echo "Không nhận diện được apt/pacman/dnf" >&2; exit 2; fi`;
+        }
+        function getImeCommand(ime) {
+            if (ime === 'none') return '';
+            if (ime === 'fcitx5') return `${detectPkgFamilyScript()}
+case "$PM_FAMILY" in
+  apt)
+    sudo apt-get install -y software-properties-common
+    if grep -qi ubuntu /etc/os-release; then sudo add-apt-repository -y universe || true; sudo apt-get update; fi
+    sudo apt-get install -y fcitx5
+    if apt-cache show fcitx5-bamboo >/dev/null 2>&1; then sudo apt-get install -y fcitx5-bamboo; else echo "Không thấy fcitx5-bamboo trong repo đang bật; kiểm tra component/repository của distro."; fi
+    if command -v im-config >/dev/null 2>&1; then im-config -n fcitx5 || true; fi
+    ;;
+  pacman) if command -v yay >/dev/null 2>&1; then yay -S --needed fcitx5-im fcitx5-bamboo; elif command -v paru >/dev/null 2>&1; then paru -S --needed fcitx5-im fcitx5-bamboo; else echo "Cần yay hoặc paru để cài fcitx5-bamboo từ AUR." >&2; exit 3; fi ;;
+  dnf) sudo dnf install -y fcitx5 fcitx5-autostart; echo "Đã cài framework Fcitx5. Hãy kiểm tra engine Bamboo phù hợp với phiên bản Fedora của bạn trước khi cấu hình." ;;
+esac`;
+            return `${detectPkgFamilyScript()}
+case "$PM_FAMILY" in
+  apt)
+    if grep -qi ubuntu /etc/os-release || grep -qi linuxmint /etc/os-release; then
+      sudo apt-get install -y software-properties-common
+      sudo add-apt-repository -y ppa:bamboo-engine/ibus-bamboo
+      sudo apt-get update
+      sudo apt-get install -y ibus-bamboo
+    else echo "IBus-Bamboo PPA chỉ dành cho Ubuntu và dẫn xuất; trên Debian hãy làm theo hướng dẫn upstream."; fi ;;
+  pacman) if command -v yay >/dev/null 2>&1; then yay -S --needed ibus-bamboo; elif command -v paru >/dev/null 2>&1; then paru -S --needed ibus-bamboo; else echo "Cần yay hoặc paru để cài ibus-bamboo từ AUR." >&2; exit 3; fi ;;
+  dnf) sudo dnf install -y ibus-bamboo ;;
+esac`;
+        }
+        function getFontCommand() {
+            return `${detectPkgFamilyScript()}
+case "$PM_FAMILY" in
+  apt)
+    sudo apt-get update
+    sudo apt-get install -y software-properties-common
+    if grep -qi ubuntu /etc/os-release; then sudo add-apt-repository -y multiverse || true; sudo apt-get update; fi
+    sudo apt-get install -y ttf-mscorefonts-installer
+    ;;
+  pacman)
+    if command -v yay >/dev/null 2>&1; then yay -S --needed ttf-ms-fonts; elif command -v paru >/dev/null 2>&1; then paru -S --needed ttf-ms-fonts; else echo "Cần yay/paru để cài ttf-ms-fonts từ AUR." >&2; exit 3; fi
+    ;;
+  dnf) sudo dnf install -y liberation-fonts ;;
+esac
+fc-cache -f`;
+        }
+        function getTlpCommand() {
+            return `${detectPkgFamilyScript()}
+case "$PM_FAMILY" in
+  apt) sudo apt-get update && sudo apt-get install -y tlp ;;
+  pacman) sudo pacman -S --needed tlp ;;
+  dnf) sudo dnf install -y tlp ;;
+esac
+sudo systemctl enable --now tlp.service`;
+        }
+        function getMultilibCommand() {
+            return `if ! grep -Eq '^#?\\[multilib\\]' /etc/pacman.conf; then
+  echo "Không tìm thấy block [multilib] trong /etc/pacman.conf. Mở file và bật thủ công theo hướng dẫn ArchWiki." >&2
+  exit 4
+fi
+sudo cp -a /etc/pacman.conf "/etc/pacman.conf.linuxhub-backup-$(date +%Y%m%d-%H%M%S)"
+sudo sed -i -e 's/^#\\[multilib\\]/[multilib]/' -e '/^\\[multilib\\]/,/^\\[/ s/^#Include = /Include = /' /etc/pacman.conf
+sudo pacman -Syu`;
+        }
+        function buildSetupScript() {
+            const pm = (typeof currentOS !== 'undefined') ? currentOS : 'ubuntu';
+            const tweaks = getSetupTweaks();
+            const appText = $('generated-command')?.innerText?.trim() || '';
+            const selectedCount = (typeof selectedApps !== 'undefined') ? selectedApps.size : 0;
+            const steps = [];
+            if (tweaks.multilib && pm === 'arch') addStep(steps, 'Bật multilib cho Arch', getMultilibCommand());
+            if (selectedCount > 0 && appText && !appText.startsWith('# Vui lòng')) {
+                let body = appText;
+                if (pm === 'arch' && /yay\s+-Syu/.test(body)) {
+                    body = `if command -v yay >/dev/null 2>&1; then
+  ${body.replace(/^/gm, '  ')}
+elif command -v paru >/dev/null 2>&1; then
+  paru -Syu --needed ${[...selectedApps].map(id => (typeof appsCatalog !== 'undefined' ? appsCatalog.find(a => a.id === id)?.pkg?.arch : null)).filter(Boolean).map(v => v.replace(/^__CUSTOM_.*__$/, '')).filter(Boolean).join(' ')}
+else echo "Chưa cài yay/paru. Hãy cài AUR helper trước khi dùng các gói AUR." >&2; exit 3; fi`;
+                }
+                addStep(steps, 'Cài các ứng dụng đã chọn', body);
+            }
+            if (tweaks.ime !== 'none') addStep(steps, tweaks.ime === 'fcitx5' ? 'Cài Fcitx5-Bamboo / framework' : 'Cài IBus-Bamboo', getImeCommand(tweaks.ime));
+            if (tweaks.fonts) addStep(steps, 'Cài font tương thích Windows', getFontCommand());
+            if (tweaks.tlp) addStep(steps, 'Cài và bật TLP', getTlpCommand());
+            const stepCount = Math.max(steps.length, 1);
+            const lines = [
+                '#!/usr/bin/env bash',
+                '# LinuxHub.vn - generated post-install script',
+                '# Review this file before running it. It may install packages and change system settings.',
+                'set -Eeuo pipefail',
+                'IFS=$\'\\n\\t\'',
+                '',
+                'RED="\\033[0;31m"; GREEN="\\033[0;32m"; YELLOW="\\033[0;33m"; CYAN="\\033[0;36m"; RESET="\\033[0m"',
+                'STEP=0',
+                `TOTAL_STEPS=${stepCount}`,
+                'on_error() { local code=$?; printf "\\n%b[ERROR]%b Script dừng tại dòng %s (mã %s).\\n" "$RED" "$RESET" "${LINENO}" "$code"; exit "$code"; }',
+                'trap on_error ERR',
+                'run_step() { local title="$1"; shift; STEP=$((STEP+1)); local pct=$((STEP*100/TOTAL_STEPS)); printf "\\n%b[%s/%s | %s%%] %s%b\\n" "$CYAN" "$STEP" "$TOTAL_STEPS" "$pct" "$title" "$RESET"; "$@"; printf "%b[OK]%b %s\\n" "$GREEN" "$RESET" "$title"; }',
+                '',
+                'if [[ "${EUID}" -eq 0 ]]; then echo "Không chạy script bằng root; hãy chạy bằng tài khoản thường có sudo."; exit 1; fi',
+                'if ! command -v sudo >/dev/null 2>&1; then echo "Thiếu sudo. Hãy cài sudo hoặc chạy từng lệnh theo tài liệu distro."; exit 1; fi',
+                'printf "%bLinuxHub VN · Post-install Setup%b\\n" "$GREEN" "$RESET"',
+                'printf "Hãy đọc từng prompt của package manager; không tắt xác nhận giấy phép.\\n"',
+                ''
+            ];
+            steps.forEach(step => {
+                lines.push(`run_step ${shellQuote(step.label)} bash -lc ${shellQuote(step.body)}`);
+                lines.push('');
+            });
+            if (!steps.length) lines.push('echo "Chưa chọn ứng dụng hoặc tinh chỉnh nào. Quay lại trang và chọn ít nhất một mục."');
+            lines.push('printf "\\n%bHoàn tất các bước đã chọn.%b\\n" "$GREEN" "$RESET"');
+            lines.push('echo "Có thể cần đăng xuất/đăng nhập hoặc khởi động lại để áp dụng bộ gõ và dịch vụ."');
+            lines.push('');
+            return lines.join('\n');
+        }
+        function downloadSetupScript() {
+            const content = buildSetupScript();
+            const blob = new Blob([content], {type:'text/x-shellscript;charset=utf-8'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'setup.sh';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            if (typeof showToast === 'function') showToast('Đã tạo file setup.sh. Hãy đọc file trước khi chạy.');
+        }
+        $('btn-download-setup')?.addEventListener('click', downloadSetupScript);
+        ['setup-ime','setup-fonts','setup-tlp','setup-multilib'].forEach(id => $(id)?.addEventListener('change', () => {
+            const note = $('setup-generator-note');
+            if (note) note.textContent = `Đã chọn ${getSetupTweaks().ime === 'none' ? 'không dùng bộ gõ' : getSetupTweaks().ime} và ${[getSetupTweaks().fonts && 'font', getSetupTweaks().tlp && 'TLP', getSetupTweaks().multilib && 'multilib'].filter(Boolean).join(', ') || 'không có tinh chỉnh bổ sung'}. File setup.sh sẽ được dựng theo lựa chọn hiện tại.`;
+        }));
+        if ($('setup-multilib')) $('setup-multilib').addEventListener('change', () => {
+            if (typeof showToast === 'function' && $('setup-multilib').checked && (typeof currentOS !== 'undefined') && currentOS !== 'arch') showToast('Multilib chỉ được thêm vào script khi chọn Arch.', true);
+        });
+    })();
+    </script>
+
+</body>
+</html>
